@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>مذكرات التسوية المصرفية | راكان</title>
 <link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="report.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
@@ -47,12 +48,14 @@ header.app{background:#fff;border-bottom:1px solid var(--line);position:sticky;t
 .hdr .logo{width:104px;height:auto;display:block;cursor:pointer}
 .hdr .ttl{border-right:1px solid var(--line);padding-right:22px}
 .kicker{color:var(--orange);font-weight:700;font-size:13px}
-.hdr h1{margin:0;color:var(--blue-deep);font-weight:900;font-size:23px;line-height:1.3}
+.hdr h1{margin:0;color:var(--blue-deep);font-weight:900;font-size:21px;line-height:1.3;white-space:nowrap}
 .hdr .meta{margin-right:auto;display:flex;align-items:center;gap:10px}
 .sync{display:flex;align-items:center;gap:10px;background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:12.5px;line-height:1.45}
 .sync .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(12,76,162,.15);flex:none}
 .sync.stale .dot{background:var(--orange);box-shadow:0 0 0 4px rgba(241,92,34,.15)}
 .sync b{color:var(--blue-deep)}
+.sync{white-space:nowrap}
+@media screen and (max-width:1500px){.pill-conf{display:none}.hdr .ttl .kicker{display:none}}
 .sync small{display:block;color:var(--muted)}
 .icon-btn{border:1px solid var(--line);background:#fff;border-radius:10px;height:36px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;color:var(--blue-deep);font-weight:700;font-size:12.5px;cursor:pointer}
 .icon-btn:hover{background:var(--tint)}
@@ -209,31 +212,60 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:14px 32
  .check{grid-template-columns:1fr}
 }
 
+/* ───── التنقل ───── */
+.nav{display:flex;gap:4px;margin-right:14px}
+.nav a{padding:7px 14px;border-radius:10px;font-weight:800;color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
+.nav a:hover{background:var(--tint)}
+.nav a.on{background:var(--tint);color:var(--blue-deep);box-shadow:inset 0 -3px 0 var(--orange)}
+/* ───── القوائم المنسدلة ───── */
+.dd{position:relative;display:inline-block}
+.dd>.menu{display:none;position:absolute;top:calc(100% + 6px);left:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -16px rgba(8,56,111,.35);padding:6px;min-width:300px;z-index:30;text-align:right}
+.dd.open>.menu{display:block}
+.menu .mi{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;cursor:pointer;width:100%;border:0;background:none;font:inherit;text-align:right;color:var(--ink)}
+.menu .mi:hover{background:var(--tint)}
+.menu .mi .ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--tint);flex:none;font-size:14px}
+.menu .mi b{display:block;color:var(--blue-deep);font-size:13px}.menu .mi span.d{font-size:11.5px;color:var(--muted)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.icon-btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}.icon-btn.acc{background:var(--orange);color:#fff;border-color:var(--orange)}
+/* ───── مركز التقارير ───── */
+.rc{display:grid;grid-template-columns:290px 1fr;gap:18px;margin-top:16px;align-items:start}
+.cat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;position:sticky;top:96px}
+.cat h4{margin:12px 8px 6px;font-size:12.5px;color:var(--orange)}.cat h4:first-child{margin-top:2px}
+.ri{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;cursor:pointer;border:1px solid transparent;text-decoration:none;color:inherit}
+.ri:hover{background:#F8FAFD}
+.ri .ic{width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-size:16px;flex:none}
+.ri b{display:block;font-size:13.5px;color:var(--blue-deep);line-height:1.3}.ri span{font-size:11.5px;color:var(--muted)}
+.ri.on{background:var(--tint);border-color:#BFD0EA}.ri.on .ic{background:var(--blue);color:#fff}
+.rmain{display:flex;flex-direction:column;gap:12px;min-width:0}
+.filters{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.fg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fg>label{font-size:12.5px;font-weight:800;color:var(--blue-deep)}
+.bchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:3px 12px 3px 10px;font-size:12.5px;background:#fff;cursor:pointer;color:var(--muted)}
+.bchip img{height:16px;max-width:42px;object-fit:contain;opacity:.55}.bchip.on{border-color:var(--blue);background:var(--tint);color:var(--blue-deep);font-weight:700}.bchip.on img{opacity:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;background:#fff;padding:5px 14px;font:inherit;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}.seg button.on{background:var(--blue);color:#fff}
+.fsel{border:1px solid var(--line);border-radius:10px;padding:5px 10px;font:inherit;font-size:12.5px;background:#fff;color:var(--ink)}
+.tog{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);cursor:pointer;user-select:none}.tog input{accent-color:var(--blue);width:16px;height:16px}
+.rbar{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;flex-wrap:wrap}
+.rbar .t{font-weight:900;color:var(--blue-deep);font-size:16px}.rbar .m{font-size:12px;color:var(--muted)}.rbar .sp{margin-right:auto}
+.paper{background:#E9EDF4;border:1px solid var(--line);border-radius:16px;padding:22px;overflow:auto;display:flex;justify-content:center}
+.paper .doc{box-shadow:0 18px 40px -20px rgba(8,56,111,.45);flex:none}
+/* ───── الإعدادات ───── */
+.set{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+.set .panel h3{font-size:16px}
+.frow{display:grid;grid-template-columns:110px 1fr 1fr 70px;gap:8px;align-items:center;margin-bottom:8px}
+.frow.h{font-size:12px;color:var(--muted);font-weight:700}
+.inp{border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;font-size:13.5px;width:100%;background:#fff}
+.inp:focus{outline:0;border-color:var(--blue)}
+.f2{display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.status-line{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;border-radius:10px;background:var(--tint);margin-bottom:12px}
+.status-line.bad{background:var(--orange-tint);color:var(--neg)}
+.loglist{max-height:420px;overflow:auto}
+.loglist table{font-size:12px}
+#printArea{display:none}
+@media screen and (max-width:860px){.rc,.set{grid-template-columns:1fr}.cat{position:static}.nav{order:3;width:100%;margin:0}.frow{grid-template-columns:90px 1fr 1fr 50px}}
 @media print{
- @page{size:A4;margin:12mm 10mm 14mm}
- body{background:#fff;font-size:11px}
- header.app,footer,nav.crumbs,.tools,.more,.actions,.tabs,#toast,.copy{display:none!important}
- .wrap{max-width:none;padding:0}
- .print-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
- .print-head img{width:120px}
- .print-head .pm{font-size:10px;color:var(--muted);text-align:left;line-height:1.6}
- .bank-hero,.panel,.secbox,.sumrow,.kpis,.card{box-shadow:none!important;break-inside:avoid}
- .secbox{break-inside:auto}
- tr{break-inside:avoid}
- thead{display:table-header-group}
- thead th.s::after{display:none}
- .sumrow .v{font-size:17px}.kpi .v{font-size:20px}
- .bank-hero{grid-template-columns:170px 1fr;gap:16px;padding:16px 18px}
- .bank-hero .blogo{height:80px;padding-left:14px}.bank-hero .blogo img{max-width:150px;max-height:66px}
- .hero-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px}
- .ids{gap:18px}.ids .v{font-size:15px}
- tfoot{display:table-row-group}
- .bridge .lab small{display:none}
- .bank-hero h1{font-size:21px}
- .bridge .row{grid-template-columns:170px 1fr 130px}
- .grid{grid-template-columns:1fr 1fr}
- h2.sec{margin:16px 0 8px}
- .two{grid-template-columns:1fr;gap:12px}
+ body.printing #appShell,body.printing #lock,body.printing #toast{display:none!important}
+ body.printing #printArea{display:block}
+ body.printing{background:#fff;margin:0}
 }
 </style>
 </head>
@@ -261,6 +293,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:14px 32
  <div class="hdr">
   <img class="logo" src="assets/rakan.webp" alt="راكان" onclick="location.hash=''">
   <div class="ttl"><div class="kicker">الإدارة المالية · قسم الحسابات</div><h1>منظومة مذكرات التسوية المصرفية</h1></div>
+  <nav class="nav" id="nav"><a href="#" data-r="home">الرئيسية</a><a href="#reports" data-r="reports">مركز التقارير</a><a href="#settings" data-r="settings">الإعدادات</a></nav>
   <div class="meta">
    <div class="sync" id="sync"><span class="dot"></span><span id="syncTxt"></span></div>
    <button class="icon-btn" id="refresh" title="جلب آخر نسخة">⟳ تحديث</button>
@@ -273,7 +306,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:14px 32
 <footer><div class="wrap"><span>راكان لاستيراد المواد الغذائية والتوزيع — منظومة مذكرات التسوية المصرفية</span><span>تُقرأ البيانات تلقائياً من آخر ورقة في ملف «مذكرة الزهراء» لكل مصرف</span></div></footer>
 </div>
 <div id="toast"></div>
-
+<div id="printArea"></div>
+<script src="config.js"></script>
+<script src="reports.js"></script>
 <script>
 'use strict';
 const DATA_URL='data/recon.enc.json';
@@ -310,7 +345,7 @@ async function unlock(pass,remember){
  D=await decrypt(BLOB,pass);
  KEYPASS=pass; if(remember!==null) store.set(pass,remember);
  $('#lock').classList.add('hidden'); $('#appShell').classList.remove('hidden');
- renderSync(); route();
+ renderSync(); route(); loadSettings();
 }
 $('#lockForm').addEventListener('submit',async e=>{
  e.preventDefault(); const b=$('#go'); b.disabled=true; b.textContent='جارٍ فك التشفير…'; $('#err').textContent='';
@@ -362,7 +397,7 @@ function home(){
  const ok=bs.filter(b=>b.integrity.balanced).length;
  const ends=bs.map(b=>b.period[1]).filter(Boolean).sort();
  let h=`<nav class="crumbs">الرئيسية</nav>
- <h2 class="sec"><span class="n">1</span>الموقف العام للتسويات<span class="aside">آخر مذكرة لكل مصرف</span></h2>
+ <h2 class="sec"><span class="n">1</span>الموقف العام للتسويات<span class="aside" style="display:flex;gap:8px;align-items:center">${exportMenu("{t:'cs'}",'الملخص التجميعي')}<a class="icon-btn" href="#reports">📊 مركز التقارير</a></span></h2>
  <div class="kpis">
   <div class="kpi hero"><div class="l">إجمالي الأرصدة المصرفية المسوّاة</div><div class="v">${money(totBank)}</div><div class="s">مجموع ${bs.length} حسابات مصرفية</div></div>
   <div class="kpi"><div class="l">المصارف المطابقة</div><div class="v"><span class="num">${ok} / ${D.banks.length}</span></div><div class="s">الفرق بين الرصيد الدفتري والمصرفي = صفر</div></div>
@@ -416,7 +451,16 @@ function bank(id){
   <div class="hero-side"><span class="memo-big">تسوية رقم ${b.memo_no}</span>
    <span class="status ${bal?'':'bad'}"><span class="ic">${bal?'✓':'!'}</span>${bal?'مطابقة تامة':'يوجد فرق'}</span>
    <span class="src">المصدر: ورقة «${esc(b.source_sheet)}» من ${b.sheet_count} ورقة<br>${esc(b.file?.name||'')}${b.file?.modified?' · عُدّل '+ago(b.file.modified):''}</span>
-   <div class="actions"><button class="icon-btn" onclick="exportCSV('${esc(k.id)}')">⤓ Excel</button><button class="icon-btn" onclick="printMemo()">🖨 طباعة / PDF</button></div></div>
+   <div class="actions" style="flex-wrap:wrap;justify-content:flex-end;max-width:360px">
+    <button class="icon-btn" onclick="issue({t:'bdet',bank:'${esc(k.id)}'},'print')">🖨 طباعة المذكرة</button>
+    <button class="icon-btn pri" onclick="issue({t:'bdet',bank:'${esc(k.id)}'},'pdf')">⤓ PDF</button>
+    <button class="icon-btn acc" onclick="issue({t:'bdet',bank:'${esc(k.id)}'},'xlsx')">⤓ Excel</button>
+    <div class="dd"><button class="icon-btn" onclick="ddToggle(this,event)">📊 تقارير هذا المصرف ▾</button><div class="menu">
+     <a class="mi" href="#reports?t=bsum&bank=${esc(k.id)}"><span class="ic">🏦</span><div><b>ملخص المصرف</b><span class="d">مذكرة رسمية في صفحة واحدة</span></div></a>
+     <a class="mi" href="#reports?t=bdet&bank=${esc(k.id)}"><span class="ic">📄</span><div><b>تفصيلي المصرف</b><span class="d">المذكرة كاملة بكل البنود</span></div></a>
+     <a class="mi" href="#reports?t=overdue&b=${esc(k.id)}"><span class="ic">⏱</span><div><b>البنود المتأخرة لهذا المصرف</b><span class="d">الأقدم من عدد أيام تختاره</span></div></a>
+     <hr><button class="mi" onclick="issue({t:'bdet',bank:'${esc(k.id)}'},'csv')"><span class="ic">📄</span><div><b>CSV</b><span class="d">بيانات خام للمذكرة كاملة</span></div></button></div></div>
+   </div></div>
  </div>
  ${warns.length?`<div class="callout"><b>تنبيهات القراءة الآلية:</b><ul>${warns.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
 
@@ -477,7 +521,7 @@ function section(b,s){
  const th=(k,l,w)=>`<th class="s ${u.sort==k?(u.dir>0?'asc':'desc'):''}" style="width:${w}" onclick="sortBy('${key}','${k}')">${l}</th>`;
  h+=`<div class="tools"><input class="search" placeholder="🔍 بحث في البيان أو الرقم المرجعي أو المبلغ…" value="${esc(u.q)}" oninput="setQ('${key}',this.value,this)">
   ${chips.map(([id,l])=>`<button class="chip ${u.f==id?'on':''}" onclick="setF('${key}','${id}')">${l}</button>`).join('')}
-  <button class="exp" onclick="exportCSV('${b.bank.id}','${s.key}')">⤓ تصدير هذا القسم</button></div>
+  <span style="margin-right:auto">${secMenu(b.bank.id,s.key)}</span></div>
  <div class="tbl-wrap"><table><thead><tr>${th('_i','#','46px')}${th('date','التاريخ','108px')}<th>البيان والرقم المرجعي</th>${th('age','عمر البند (يوم)','118px')}${th('amount','المبلغ','170px')}</tr></thead><tbody>`;
  rows.slice(0,lim).forEach(it=>{h+=`<tr><td><span class="num">${it._i}</span></td><td><span class="num">${dmy(it.date)}</span></td><td class="desc">${hl(it.desc,q)}${it.ref?`<span class="r">${hl(it.ref,q)}</span>`:''}${it.note?`<span class="nt">${hl(it.note,q)}</span>`:''}</td><td>${it.age!=null?`<span class="age ${it.age>90?'old':''} num">${it.age}</span>`:'—'}</td><td class="amt">${money(it.amount)}</td></tr>`});
  if(!rows.length) h+=`<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:16px">لا توجد نتائج مطابقة</td></tr>`;
@@ -497,31 +541,202 @@ function toggleAll(key){UI[key].all=!UI[key].all; rerenderSection(key)}
 function sortBy(key,k){const u=UI[key]; if(u.sort===k){u.dir===1?u.dir=-1:(u.sort=null,u.dir=1)}else{u.sort=k;u.dir=1} rerenderSection(key)}
 
 /* ───── تصدير وطباعة ───── */
-function exportCSV(bid,sk){
- const b=D.banks.find(x=>x.bank.id===bid); const secs=b.sections.filter(s=>!sk||s.key===sk);
- const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const L=[[ 'مذكرة التسوية المصرفية — '+b.bank.name],['رقم الحساب',b.bank.account,'IBAN',b.bank.iban],['الفترة',dmy(b.period[0]),'إلى',dmy(b.period[1]),'الورقة',b.source_sheet],[]];
- if(!sk){L.push(['ملخص الدفاتر'],['الرصيد الافتتاحي',b.summary.opening],['حركة المدين',b.summary.debit_mov],['حركة الدائن',b.summary.credit_mov],['رصيد الإقفال الدفتري',b.summary.book_closing],[])}
- for(const s of secs){L.push([s.label+' ('+(s.sign=='add'?'يضاف':'يطرح')+')'],['#','التاريخ','البيان','الرقم المرجعي','ملاحظة','عمر البند (يوم)','المبلغ']);
-  s.items.forEach((it,i)=>L.push([i+1,dmy(it.date),it.desc,it.ref,it.note,it.age??'',it.amount.toFixed(3)]));
-  L.push(['','','الإجمالي','','','',s.total.toFixed(3)],[])}
- if(!sk){L.push(['الموازنة'],['الرصيد الدفتري',b.check.book],['الرصيد المصرفي',b.check.bank],['الفرق',(b.check.book-b.check.bank).toFixed(3)])}
- const csv='﻿'+L.map(r=>r.map(q).join(',')).join('\r\n');
- const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
- a.download=`مذكرة_تسوية_${b.bank.short||b.bank.id}_${b.source_sheet}${sk?'_'+sk:''}.csv`.replace(/\s+/g,'_'); a.click(); URL.revokeObjectURL(a.href);
+
+/* ═════════ الإعدادات وخدمة Google ═════════ */
+let SETTINGS=JSON.parse(JSON.stringify(RR.DEFAULT_SETTINGS)), API_STATE={ok:false,msg:'جارٍ الاتصال…',sheetUrl:''};
+const API_URL=(window.RAKAN_CONFIG&&RAKAN_CONFIG.settingsApi)||'';
+let API_KEY=null;
+async function apiKey(){ if(API_KEY) return API_KEY; const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rakan-recon-settings:'+KEYPASS)); return API_KEY=[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+async function api(action,extra){
+ if(!API_URL) throw new Error('خدمة الإعدادات غير مربوطة');
+ const ctl=new AbortController(), t=setTimeout(()=>ctl.abort(),25000);
+ try{
+  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,key:await apiKey(),...(extra||{})}),signal:ctl.signal,redirect:'follow'});
+  return await r.json();
+ }finally{clearTimeout(t)}
 }
-function printMemo(){
- const id=location.hash.slice(1); const b=D.banks.find(x=>x.bank.id===id);
- const saved=JSON.stringify(UI); b.sections.forEach(s=>{UI[id+':'+s.key]={q:'',f:'all',all:true,sort:null,dir:1}});
- route(true); setTimeout(()=>{window.print(); Object.assign(UI,JSON.parse(saved)); route(true)},200);
+function mergeSettings(o){ const d=JSON.parse(JSON.stringify(RR.DEFAULT_SETTINGS)); Object.keys(o||{}).forEach(k=>{ if(o[k]!==undefined&&o[k]!==null) d[k]=o[k]; }); return d; }
+async function loadSettings(){
+ try{ const loc=localStorage.getItem('rr_settings'); if(loc) SETTINGS=mergeSettings(JSON.parse(loc)); }catch(e){}
+ if(!API_URL){ API_STATE={ok:false,msg:'خدمة Google غير مربوطة — الإعدادات محفوظة على هذا الجهاز فقط'}; return; }
+ try{
+  let r=await api('getSettings');
+  if(!r.ok&&r.error==='unauthorized'){ const i=await api('init'); if(i.ok) r=await api('getSettings'); else if(i.error==='already_initialized'){ API_STATE={ok:false,msg:'مفتاح الخدمة لا يطابق كلمة المرور الحالية (تغيّرت كلمة المرور؟) — أعد حفظ كلمة المرور من «إعدادات منظومة التسوية» على جهاز القسم'}; return; } }
+  if(r.ok){ if(Object.keys(r.settings||{}).length) SETTINGS=mergeSettings(r.settings); try{localStorage.setItem('rr_settings',JSON.stringify(SETTINGS))}catch(e){}
+   API_STATE={ok:true,msg:'متصل بملف Google Sheet — الإعدادات وأرقام التقارير مشتركة بين كل الأجهزة',sheetUrl:r.sheetUrl}; }
+  else API_STATE={ok:false,msg:'تعذّر قراءة الإعدادات: '+(r.error||'')};
+ }catch(e){ API_STATE={ok:false,msg:'تعذّر الاتصال بخدمة Google — تُستخدم آخر إعدادات محفوظة وأرقام مؤقتة'}; }
+ if(location.hash.startsWith('#settings')) route(true);
 }
 
+/* ═════════ إصدار التقارير (طباعة / PDF / Excel / CSV) ═════════ */
+const nowStr=()=>{const d=new Date();return d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+const syncStr=()=>{const d=new Date(D.synced_at);return d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+function buildModel(spec){ return RR.build(spec.t,D,{banks:spec.b?String(spec.b).split(',').filter(Boolean):null,bank:spec.bank,section:spec.k,days:spec.days||SETTINGS.overdueDays,items:spec.items,filterNote:spec.filterNote}); }
+async function reserveNumber(M,format){
+ const tmp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return {number:`${SETTINGS.prefix} / ${d.getFullYear()} / م${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`,temp:true}};
+ if(!API_URL||!API_STATE.ok) return tmp();
+ try{ const r=await api('nextNumber',{meta:{prefix:SETTINGS.prefix,type:M.typeLabel,title:M.title,banks:M.banksLabel,period:M.period&&M.period[0]?`${RR.dmy(M.period[0])} — ${RR.dmy(M.period[1])}`:'',format}}); return r.ok?{number:r.number,temp:false}:tmp(); }catch(e){ return tmp(); }
+}
+function download(blob,name){ const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500); }
+let ISSUING=false;
+async function issue(spec,format,ev){
+ if(ev){ev.preventDefault();ev.stopPropagation()} ddCloseAll();
+ if(ISSUING) return; ISSUING=true;
+ try{
+  const M=buildModel(spec);
+  if(format==='csv'){ download(new Blob([RR.toCSV(M)],{type:'text/csv;charset=utf-8'}),`${M.file}.csv`); toast('تم تنزيل ملف CSV'); return; }
+  toast('جارٍ إصدار التقرير وحجز رقم له…');
+  const num=await reserveNumber(M,{print:'طباعة',pdf:'PDF',xlsx:'Excel'}[format]);
+  const meta={...num,issued:nowStr(),synced:syncStr(),memo:spec.memo,signatures:spec.sig};
+  const fname=`${M.file}_${num.number.replace(/[\/\s]+/g,'-').replace(/-+/g,'-')}`;
+  if(format==='xlsx'){ const blob=await RR.toExcel(M,SETTINGS,meta); download(blob,fname+'.xlsx'); toast(`تم تنزيل ملف Excel — رقم التقرير ${num.number}`); return; }
+  $('#printArea').innerHTML=RR.toHTML(M,SETTINGS,meta);
+  await Promise.all([...$('#printArea').querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+  if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+  const oldTitle=document.title; document.title=fname;
+  document.body.classList.add('printing');
+  if(format==='pdf') toast('في نافذة الطباعة اختر «حفظ بتنسيق PDF» كوجهة');
+  setTimeout(()=>{ window.print(); document.body.classList.remove('printing'); document.title=oldTitle; },format==='pdf'?700:150);
+ }catch(e){ toast('تعذّر الإصدار: '+(e.message||e)); console.error(e); }
+ finally{ setTimeout(()=>ISSUING=false,800); }
+}
+addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+
+/* ───── القوائم المنسدلة ───── */
+function ddToggle(btn,ev){ ev.preventDefault(); ev.stopPropagation(); const d=btn.closest('.dd'); const o=d.classList.contains('open'); ddCloseAll(); if(!o) d.classList.add('open'); }
+function ddCloseAll(){ document.querySelectorAll('.dd.open').forEach(x=>x.classList.remove('open')); }
+document.addEventListener('click',e=>{ if(!e.target.closest('.dd')) ddCloseAll(); });
+const specStr=o=>JSON.stringify(o).replace(/"/g,"'");
+function exportMenu(spec,label){
+ return `<div class="dd"><button class="icon-btn" onclick="ddToggle(this,event)">⤓ طباعة وتصدير ▾</button><div class="menu">
+  <button class="mi" onclick="issue(${spec},'print',event)"><span class="ic">🖨</span><div><b>طباعة ${esc(label)}</b><span class="d">A4 بهوية راكان، ترقيم وتوقيعات</span></div></button>
+  <button class="mi" onclick="issue(${spec},'pdf',event)"><span class="ic">📕</span><div><b>حفظ PDF</b><span class="d">نفس شكل الطباعة، باسم عربي تلقائي</span></div></button>
+  <button class="mi" onclick="issue(${spec},'xlsx',event)"><span class="ic">📗</span><div><b>Excel منسّق (.xlsx)</b><span class="d">من اليمين لليسار، إجماليات بمعادلات</span></div></button>
+  <button class="mi" onclick="issue(${spec},'csv',event)"><span class="ic">📄</span><div><b>CSV</b><span class="d">بيانات خام للأنظمة الأخرى</span></div></button></div></div>`;
+}
+function secItems(bid,sk){
+ const key=bid+':'+sk, u=UI[key]; const b=D.banks.find(x=>x.bank.id===bid); const s=b.sections.find(x=>x.key===sk);
+ if(!u) return {items:s.items,note:''};
+ const fn=(FILTERS.find(f=>f[0]==u.f)||FILTERS[0])[2], q=u.q.trim().toLowerCase();
+ const items=s.items.filter(fn).filter(it=>!q||(it.desc+' '+it.ref+' '+it.note+' '+fmt(it.amount)+' '+dmy(it.date)).toLowerCase().includes(q));
+ const note=[u.f!=='all'?'فلتر: '+(FILTERS.find(f=>f[0]==u.f)||[])[1]:'',q?'بحث: «'+u.q.trim()+'»':''].filter(Boolean).join(' · ');
+ return {items,note:items.length!==s.items.length?`${note} — ${items.length} من ${s.items.length} بنداً`:''};
+}
+function issueSection(bid,sk,format,ev){ const x=secItems(bid,sk); issue({t:'sec1',bank:bid,k:sk,items:x.items,filterNote:x.note},format,ev); }
+function secMenu(bid,sk){
+ const a=(f,ic,t,d)=>`<button class="mi" onclick="issueSection('${bid}','${sk}','${f}',event)"><span class="ic">${ic}</span><div><b>${t}</b><span class="d">${d}</span></div></button>`;
+ return `<div class="dd"><button class="icon-btn" onclick="ddToggle(this,event)">⤓ تصدير وطباعة القسم ▾</button><div class="menu">
+  ${a('print','🖨','طباعة هذا القسم','بالبنود الظاهرة حسب البحث والفلتر')}${a('pdf','📕','PDF','ورقة رسمية بهوية راكان')}${a('xlsx','📗','Excel منسّق','بإجمالي بمعادلة SUM')}${a('csv','📄','CSV','بيانات خام')}
+  <hr><a class="mi" href="#reports?t=sd&k=${sk}"><span class="ic">📊</span><div><b>تقرير القسم لكل المصارف</b><span class="d">«تفصيلي قسم» في مركز التقارير</span></div></a></div></div>`;
+}
+
+/* ═════════ مركز التقارير ═════════ */
+let RSPEC=null;
+function reportsView(q){
+ const ids=D.banks.filter(b=>b.check).map(b=>b.bank.id);
+ const t=RR.TYPES[q.get('t')]?q.get('t'):'cs';
+ RSPEC={t,b:q.get('b')||ids.join(','),bank:q.get('bank')||ids[0],k:q.get('k')||'bank_credits',days:Number(q.get('days')||SETTINGS.overdueDays||90),
+  memo:q.has('memo')?q.get('memo')==='1':undefined,sig:q.has('sig')?q.get('sig')==='1':undefined};
+ const groups={}; Object.entries(RR.TYPES).forEach(([k,v])=>(groups[v.g]=groups[v.g]||[]).push([k,v]));
+ const icons={cs:'▤',cd:'☰',ss:'±',sd:'≡',bsum:'🏦',bdet:'📄',overdue:'⏱'};
+ const cat=Object.entries(groups).map(([g,arr])=>`<h4>${g}</h4>`+arr.map(([k,v])=>`<a class="ri ${k===t?'on':''}" href="#reports?${rq({...RSPEC,t:k})}"><span class="ic">${icons[k]}</span><div><b>${v.t}</b><span>${v.d}</span></div></a>`).join('')).join('');
+ const sel=new Set(String(RSPEC.b).split(','));
+ const multiBank=['cs','cd','ss','sd','overdue'].includes(t), oneBank=['bsum','bdet'].includes(t);
+ const f=[];
+ if(multiBank) f.push(`<div class="fg"><label>المصارف</label>${D.banks.filter(b=>b.check).map(b=>`<span class="bchip ${sel.has(b.bank.id)?'on':''}" onclick="rToggleBank('${b.bank.id}')"><img src="${esc(b.bank.logo)}" alt="">${esc(b.bank.short)}</span>`).join('')}</div>`);
+ if(oneBank) f.push(`<div class="fg"><label>المصرف</label><select class="fsel" onchange="rSet('bank',this.value)">${D.banks.filter(b=>b.check).map(b=>`<option value="${b.bank.id}" ${b.bank.id===RSPEC.bank?'selected':''}>${esc(b.bank.name)}</option>`).join('')}</select></div>`);
+ if(t==='ss'||t==='sd') f.push(`<div class="fg"><label>القسم</label><select class="fsel" onchange="rSet('k',this.value)">${RR.SEC.map(k=>`<option value="${k}" ${k===RSPEC.k?'selected':''}>${(k==='bank_credits'||k==='book_credits')?'+':'−'} ${RR.SEC_T[k]}</option>`).join('')}</select></div>`);
+ if(t==='ss'||t==='sd'||t==='bsum'||t==='bdet') { const pair={ss:'sd',sd:'ss',bsum:'bdet',bdet:'bsum'}; const isSum=t==='ss'||t==='bsum'; f.push(`<div class="fg"><label>النوع</label><span class="seg"><button class="${isSum?'on':''}" onclick="rSet('t','${isSum?t:pair[t]}')">ملخص</button><button class="${!isSum?'on':''}" onclick="rSet('t','${isSum?pair[t]:t}')">تفصيلي</button></span></div>`); }
+ if(t==='cs'||t==='cd') f.push(`<div class="fg"><label>النوع</label><span class="seg"><button class="${t==='cs'?'on':''}" onclick="rSet('t','cs')">ملخص</button><button class="${t==='cd'?'on':''}" onclick="rSet('t','cd')">تفصيلي</button></span></div>`);
+ if(t==='overdue') f.push(`<div class="fg"><label>أقدم من</label><select class="fsel" onchange="rSet('days',this.value)">${[30,60,90,180,365].map(d=>`<option value="${d}" ${d===RSPEC.days?'selected':''}>${d} يوماً</option>`).join('')}</select></div>`);
+ const memoOn=RSPEC.memo??SETTINGS.memo.show, sigOn=RSPEC.sig??SETTINGS.showSignatures;
+ f.push(`<label class="tog"><input type="checkbox" ${memoOn?'checked':''} onchange="rSet('memo',this.checked?'1':'0')">كتلة «إلى / من / الموضوع»</label><label class="tog"><input type="checkbox" ${sigOn?'checked':''} onchange="rSet('sig',this.checked?'1':'0')">التوقيعات</label>`);
+ const sp=specStr(RSPEC);
+ return `<nav class="crumbs"><a href="#">الرئيسية</a> ‹ مركز التقارير</nav>
+ <div class="rc"><aside class="cat">${cat}</aside>
+  <div class="rmain"><div class="filters">${f.join('')}</div>
+   <div class="rbar"><span class="t">${RR.TYPES[t].t}</span><span class="m" id="rmeta"></span><span class="sp"></span>
+    <button class="icon-btn" onclick="issue(${sp},'print')">🖨 طباعة</button><button class="icon-btn pri" onclick="issue(${sp},'pdf')">⤓ PDF</button><button class="icon-btn acc" onclick="issue(${sp},'xlsx')">⤓ Excel منسّق</button>
+    <div class="dd"><button class="icon-btn" onclick="ddToggle(this,event)">⋯</button><div class="menu">
+     <button class="mi" onclick="issue(${sp},'csv',event)"><span class="ic">📄</span><div><b>CSV</b><span class="d">بيانات خام للأنظمة الأخرى</span></div></button>
+     <button class="mi" onclick="copyTxt(location.href,event)"><span class="ic">🔗</span><div><b>نسخ رابط التقرير</b><span class="d">يفتح نفس التقرير بنفس الفلاتر</span></div></button></div></div>
+   </div>
+   <div class="paper" id="paper"></div></div></div>`;
+}
+function rq(o){ const p=new URLSearchParams(); p.set('t',o.t); if(o.b) p.set('b',o.b); if(o.bank) p.set('bank',o.bank); if(o.k) p.set('k',o.k); if(o.days) p.set('days',o.days); if(o.memo!==undefined) p.set('memo',o.memo?'1':'0'); if(o.sig!==undefined) p.set('sig',o.sig?'1':'0'); return p.toString(); }
+function rSet(k,v){ const o={...RSPEC}; if(k==='memo'||k==='sig') o[k]=v==='1'; else o[k]=v; history.replaceState(null,'','#reports?'+rq(o)); route(true); }
+function rToggleBank(id){ const s=new Set(String(RSPEC.b).split(',').filter(Boolean)); s.has(id)?s.delete(id):s.add(id); if(!s.size){toast('اختر مصرفاً واحداً على الأقل');return;} rSet('b',[...s].join(',')); }
+function afterReports(){
+ const M=buildModel(RSPEC);
+ const html=RR.toHTML(M,SETTINGS,{number:'يُعطى عند الإصدار',issued:nowStr(),synced:syncStr(),memo:RSPEC.memo,signatures:RSPEC.sig});
+ const paper=$('#paper'); paper.innerHTML=html;
+ const doc=paper.querySelector('.doc'); const w=paper.clientWidth-44, dw=doc.offsetWidth; const sc=Math.min(1,w/dw);
+ doc.style.zoom=sc;
+ const its=M.sheets.reduce((a,s)=>a+s.blocks.filter(b=>b.t==='table'&&b.cls==='items').reduce((x,b)=>x+b.rows.length,0),0);
+ $('#rmeta').textContent=`${M.banksLabel}${its?' · '+its+' بنداً':''} · المعاينة بنفس شكل الطباعة`;
+}
+
+/* ═════════ صفحة الإعدادات ═════════ */
+let LOG=null;
+function settingsView(){
+ const S=SETTINGS;
+ const sig=S.signatures.map((x,i)=>`<div class="frow"><input class="inp" data-s="role" data-i="${i}" value="${esc(x.role)}"><input class="inp" data-s="name" data-i="${i}" value="${esc(x.name)}"><input class="inp" data-s="title" data-i="${i}" value="${esc(x.title)}"><label class="tog"><input type="checkbox" data-s="show" data-i="${i}" ${x.show!==false?'checked':''}>ظاهر</label></div>`).join('');
+ return `<nav class="crumbs"><a href="#">الرئيسية</a> ‹ الإعدادات</nav>
+ <div class="status-line ${API_STATE.ok?'':'bad'}" style="margin-top:14px"><span class="status ${API_STATE.ok?'':'bad'}"><span class="ic">${API_STATE.ok?'✓':'!'}</span></span>${esc(API_STATE.msg)}${API_STATE.sheetUrl?` — <a href="${esc(API_STATE.sheetUrl)}" target="_blank">فتح ملف Google Sheet ↗</a>`:''}</div>
+ <div class="set">
+  <div class="panel"><h3>التوقيعات في التقارير</h3><div class="sub">تظهر أسفل كل تقرير مطبوع وفي ملف Excel</div>
+   <div class="frow h"><span>الصفة</span><span>الاسم</span><span>المسمى الوظيفي</span><span></span></div>${sig}
+   <div style="display:flex;gap:8px;margin-top:6px"><button class="icon-btn" onclick="sigAdd()">+ إضافة توقيع</button><button class="icon-btn" onclick="sigDel()">− حذف الأخير</button>
+   <label class="tog" style="margin-right:auto"><input type="checkbox" id="setShowSig" ${S.showSignatures?'checked':''}>إظهار التوقيعات افتراضياً</label></div></div>
+  <div class="panel"><h3>كتلة المراسلة</h3><div class="sub">«إلى / من / الموضوع» في رأس التقارير — الموضوع يُكتب تلقائياً حسب التقرير</div>
+   <div class="f2"><span>من</span><input class="inp" id="setFrom" value="${esc(S.memo.from)}"></div>
+   <div class="f2"><span>إلى</span><input class="inp" id="setTo" value="${esc(S.memo.to)}"></div>
+   <label class="tog"><input type="checkbox" id="setShowMemo" ${S.memo.show?'checked':''}>إظهار الكتلة افتراضياً</label>
+   <h3 style="margin-top:18px">ترقيم التقارير</h3><div class="sub">الشكل: البادئة / السنة / التسلسل — مثل ${esc(S.prefix)} / ${new Date().getFullYear()} / 001</div>
+   <div class="f2"><span>البادئة</span><input class="inp" id="setPrefix" value="${esc(S.prefix)}" style="max-width:140px"></div>
+   <div class="f2"><span>أيام «المتأخرة»</span><input class="inp" id="setDays" type="number" min="1" value="${esc(S.overdueDays)}" style="max-width:140px"></div>
+  </div>
+ </div>
+ <div style="display:flex;gap:10px;margin:14px 0"><button class="icon-btn pri" style="height:40px;padding:0 22px" onclick="saveSettings()">💾 حفظ الإعدادات</button><button class="icon-btn" onclick="resetSettings()">استعادة الافتراضي</button></div>
+ <div class="panel"><h3>سجل التقارير الصادرة</h3><div class="sub">كل تقرير يُطبع أو يُصدَّر يأخذ رقماً متسلسلاً ويُسجَّل هنا وفي ملف Google Sheet</div><div class="loglist" id="loglist"><div class="sub">جارٍ التحميل…</div></div></div>`;
+}
+function collectSettings(){
+ const S=JSON.parse(JSON.stringify(SETTINGS));
+ document.querySelectorAll('[data-s]').forEach(el=>{ const i=+el.dataset.i,k=el.dataset.s; S.signatures[i][k]=el.type==='checkbox'?el.checked:el.value.trim(); });
+ S.showSignatures=$('#setShowSig').checked; S.memo={show:$('#setShowMemo').checked,from:$('#setFrom').value.trim(),to:$('#setTo').value.trim()};
+ S.prefix=$('#setPrefix').value.trim()||'ت.م'; S.overdueDays=Math.max(1,+$('#setDays').value||90);
+ return S;
+}
+function sigAdd(){ SETTINGS=collectSettings(); SETTINGS.signatures.push({role:'راجعه',name:'',title:'',show:true}); route(true); }
+function sigDel(){ SETTINGS=collectSettings(); if(SETTINGS.signatures.length) SETTINGS.signatures.pop(); route(true); }
+function resetSettings(){ SETTINGS=JSON.parse(JSON.stringify(RR.DEFAULT_SETTINGS)); route(true); toast('اضغط «حفظ الإعدادات» لاعتمادها'); }
+async function saveSettings(){
+ SETTINGS=collectSettings(); try{localStorage.setItem('rr_settings',JSON.stringify(SETTINGS))}catch(e){}
+ if(!API_URL||!API_STATE.ok){ toast('حُفظت على هذا الجهاز فقط — خدمة Google غير متصلة'); return; }
+ try{ const r=await api('saveSettings',{settings:SETTINGS}); toast(r.ok?'تم حفظ الإعدادات في Google Sheet ✓ — تسري على كل الأجهزة':'تعذّر الحفظ: '+r.error); }catch(e){ toast('تعذّر الاتصال بخدمة Google'); }
+}
+async function afterSettings(){
+ const el=$('#loglist'); if(!el) return;
+ if(!API_URL||!API_STATE.ok){ el.innerHTML='<div class="sub">السجل متاح عند الاتصال بخدمة Google.</div>'; return; }
+ try{ const r=await api('log',{limit:100}); if(!r.ok) throw 0;
+  el.innerHTML=r.rows.length?`<table><thead><tr><th>رقم التقرير</th><th>النوع</th><th>العنوان</th><th>المصارف</th><th>الفترة</th><th>تاريخ الإصدار</th><th>الصيغة</th></tr></thead><tbody>${r.rows.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[3])}</td><td>${esc(x[4])}</td><td>${esc(x[5])}</td><td><span class="num">${esc(x[6])}</span></td><td><span class="num">${esc(x[7])}</span></td><td>${esc(x[8])}</td></tr>`).join('')}</tbody></table>`:'<div class="sub">لم يصدر أي تقرير بعد.</div>';
+ }catch(e){ el.innerHTML='<div class="sub">تعذّر تحميل السجل.</div>'; }
+}
+
+/* (التصدير والطباعة الآن عبر محرّك التقارير — انظر issue()) */
 /* ───── التوجيه ───── */
 function route(keep){
  if(!D) return;
- const id=decodeURIComponent(location.hash.slice(1)); const y=scrollY;
- $('#app').innerHTML=D.banks.some(b=>b.bank.id===id)?bank(id):home();
- document.title=(id&&D.banks.find(b=>b.bank.id===id)?D.banks.find(b=>b.bank.id===id).bank.name+' — ':'')+'مذكرات التسوية المصرفية | راكان';
+ const h=decodeURIComponent(location.hash.slice(1)); const [path,qs]=h.split('?'); const y=scrollY;
+ let view='home';
+ if(path==='reports'){ view='reports'; $('#app').innerHTML=reportsView(new URLSearchParams(qs||'')); afterReports(); }
+ else if(path==='settings'){ view='settings'; $('#app').innerHTML=settingsView(); afterSettings(); }
+ else if(D.banks.some(b=>b.bank.id===path)){ view='bank'; $('#app').innerHTML=bank(path); }
+ else $('#app').innerHTML=home();
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===view||(view==='bank'&&a.dataset.r==='home')));
+ const bk=D.banks.find(b=>b.bank.id===path);
+ document.title=(bk?bk.bank.name+' — ':view==='reports'?'مركز التقارير — ':view==='settings'?'الإعدادات — ':'')+'مذكرات التسوية المصرفية | راكان';
  keep?scrollTo(0,y):scrollTo(0,0);
 }
 addEventListener('hashchange',()=>route());
