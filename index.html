@@ -260,6 +260,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:14px 32
 .status-line.bad{background:var(--orange-tint);color:var(--neg)}
 .loglist{max-height:420px;overflow:auto}
 .loglist table{font-size:12px}
+
+/* ───── الرئيسية المبسّطة ───── */
+h2.sec.plain{font-size:20px;color:var(--blue-deep);font-weight:900;margin-top:26px}
+.hstat{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px;margin-top:18px}
+.hs-hero{background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;border-radius:18px;padding:18px 22px;display:flex;flex-direction:column;gap:2px}
+.hs-hero .l{font-size:13px;color:#CFE0F7}.hs-hero .v{font-size:30px;font-weight:900;line-height:1.3}.hs-hero .v .cur{color:#CFE0F7}.hs-hero .s{font-size:12.5px;color:#CFE0F7}
+.hs-i{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;justify-content:center}
+.hs-i .v{font-size:28px;font-weight:900;color:var(--blue-deep);line-height:1.2;text-decoration:none}.hs-i .v.good{color:var(--blue)}.hs-i .v.warn{color:var(--orange)}
+.hs-i .l{font-size:13px;color:var(--muted)}
+.rhub{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;position:relative;overflow:hidden}
+.rhub::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(to left,var(--blue) 0 72%,var(--orange) 72% 100%)}
+.rh-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.rh-head h2{margin:0;font-size:22px;font-weight:900;color:var(--blue-deep);display:inline}
+.rh-head p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.rh-k{display:inline-block;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:middle}
+.rh-btn{margin-right:auto;background:var(--orange);color:#fff;text-decoration:none;font-weight:900;border-radius:12px;padding:11px 20px;font-size:15px;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(241,92,34,.8)}
+.rh-btn:hover{background:#D94E18}
+.rtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.rtile{border:1px solid var(--line);border-radius:16px;background:#FBFCFE;display:flex;flex-direction:column;overflow:hidden;transition:.15s}
+.rtile:hover{border-color:#BFD0EA;box-shadow:0 10px 24px -16px rgba(8,56,111,.35)}
+.rt-main{display:flex;flex-direction:column;gap:2px;padding:14px 16px 10px;text-decoration:none;color:inherit}
+.rt-ic{width:38px;height:38px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:18px;margin-bottom:6px}
+.rt-main b{color:var(--blue-deep);font-size:15px}.rt-main span:last-child{font-size:12.5px;color:var(--muted)}
+.rt-act{display:flex;border-top:1px solid var(--line);margin-top:auto}
+.rt-act a,.rt-act button{flex:1;border:0;background:none;font:inherit;font-size:12.5px;font-weight:800;color:var(--blue);padding:8px 4px;cursor:pointer;text-align:center;text-decoration:none}
+.rt-act>*+*{border-right:1px solid var(--line)}
+.rt-act a:hover,.rt-act button:hover{background:var(--tint)}
+.bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.bcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px 0;display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;transition:.15s;box-shadow:0 1px 2px rgba(8,56,111,.04)}
+.bcard:hover{transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(8,56,111,.3)}
+.bcard .bl{height:54px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}.bcard .bl img{max-height:48px;max-width:100%;object-fit:contain}
+.bcard .bt{display:flex;align-items:center;justify-content:space-between;gap:6px}.bcard .bn{color:var(--blue-deep);font-size:16px;font-weight:900}
+.bcard .ba{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}.bcard .ba .copy{width:24px;height:24px}
+.bcard .bv{font-size:19px;font-weight:900;color:var(--ink);margin-top:4px}
+.bcard .bp{font-size:12px;color:var(--muted)}
+.bcard .bf{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin:10px -16px 0;padding:9px 16px;font-size:13px;font-weight:800}
+.bcard .st{color:var(--blue)}.bcard.bad .st{color:var(--neg)}.bcard .go{color:var(--orange)}
+.bcard .bx{font-size:12px;color:var(--neg);background:var(--orange-tint);border-radius:8px;padding:4px 8px;margin:6px 0}
+.nav a[data-r="reports"]{background:var(--orange-tint);color:var(--neg)}
+.nav a[data-r="reports"].on{background:var(--orange);color:#fff;box-shadow:none}
+@media screen and (max-width:1200px){.bgrid{grid-template-columns:repeat(3,1fr)}.rtiles{grid-template-columns:repeat(2,1fr)}}
+@media screen and (max-width:860px){.hstat{grid-template-columns:repeat(3,1fr);gap:8px}.hs-hero{grid-column:1/-1}.hs-i{padding:10px 12px}.hs-i .v{font-size:21px}.hs-i .l{font-size:11.5px}.bgrid{grid-template-columns:1fr 1fr}.rh-head{flex-wrap:wrap}.rh-btn{margin-right:0;width:100%;text-align:center}.hs-hero .v{font-size:24px}}
+
 #printArea{display:none}
 @media screen and (max-width:860px){.rc,.set{grid-template-columns:1fr}.cat{position:static}.nav{order:3;width:100%;margin:0}.frow{grid-template-columns:90px 1fr 1fr 50px}}
 @media print{
@@ -293,7 +336,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:14px 32
  <div class="hdr">
   <img class="logo" src="assets/rakan.webp" alt="راكان" onclick="location.hash=''">
   <div class="ttl"><div class="kicker">الإدارة المالية · قسم الحسابات</div><h1>منظومة مذكرات التسوية المصرفية</h1></div>
-  <nav class="nav" id="nav"><a href="#" data-r="home">الرئيسية</a><a href="#reports" data-r="reports">مركز التقارير</a><a href="#settings" data-r="settings">الإعدادات</a></nav>
+  <nav class="nav" id="nav"><a href="#" data-r="home">الرئيسية</a><a href="#reports" data-r="reports">📊 مركز التقارير</a><a href="#settings" data-r="settings">الإعدادات</a></nav>
   <div class="meta">
    <div class="sync" id="sync"><span class="dot"></span><span id="syncTxt"></span></div>
    <button class="icon-btn" id="refresh" title="جلب آخر نسخة">⟳ تحديث</button>
@@ -396,34 +439,41 @@ function home(){
  const items=bs.reduce((a,b)=>a+b.sections.reduce((x,s)=>x+s.count,0),0);
  const ok=bs.filter(b=>b.integrity.balanced).length;
  const ends=bs.map(b=>b.period[1]).filter(Boolean).sort();
- let h=`<nav class="crumbs">الرئيسية</nav>
- <h2 class="sec"><span class="n">1</span>الموقف العام للتسويات<span class="aside" style="display:flex;gap:8px;align-items:center">${exportMenu("{t:'cs'}",'الملخص التجميعي')}<a class="icon-btn" href="#reports">📊 مركز التقارير</a></span></h2>
- <div class="kpis">
-  <div class="kpi hero"><div class="l">إجمالي الأرصدة المصرفية المسوّاة</div><div class="v">${money(totBank)}</div><div class="s">مجموع ${bs.length} حسابات مصرفية</div></div>
-  <div class="kpi"><div class="l">المصارف المطابقة</div><div class="v"><span class="num">${ok} / ${D.banks.length}</span></div><div class="s">الفرق بين الرصيد الدفتري والمصرفي = صفر</div></div>
-  <div class="kpi"><div class="l">البنود المعلّقة</div><div class="v"><span class="num">${items}</span></div><div class="s">حركة قيد التسوية في جميع المصارف</div></div>
-  <div class="kpi"><div class="l">أحدث تاريخ تسوية</div><div class="v"><span class="num">${ends.length?dmy(ends.at(-1)):'—'}</span></div><div class="s">نهاية فترة آخر مذكرة</div></div>
- </div>
- <h2 class="sec"><span class="n">2</span>المصارف<span class="aside">اضغط على أي مصرف لعرض المذكرة كاملة</span></h2><div class="grid">`;
+ const old=bs.flatMap(b=>b.sections.flatMap(s=>s.items)).filter(i=>i.age>(SETTINGS.overdueDays||90)).length;
+ const tile=(t,ic,title,desc,extra='')=>`<div class="rtile"><a class="rt-main" href="#reports?t=${t}${extra}"><span class="rt-ic">${ic}</span><b>${title}</b><span>${desc}</span></a>
+   <div class="rt-act"><a href="#reports?t=${t}${extra}">عرض</a><button onclick="issue({t:'${t}'${extra.includes('days')?`,days:${SETTINGS.overdueDays||90}`:''}},'print',event)">🖨 طباعة</button><button onclick="issue({t:'${t}'${extra.includes('days')?`,days:${SETTINGS.overdueDays||90}`:''}},'xlsx',event)">⤓ Excel</button></div></div>`;
+ let h=`<section class="hstat">
+  <div class="hs-hero"><span class="l">إجمالي أرصدة المصارف بعد التسوية</span><span class="v">${money(totBank)}</span><span class="s">${bs.length} حسابات · أحدث تسوية حتى <span class="num">${ends.length?dmy(ends.at(-1)):'—'}</span></span></div>
+  <div class="hs-i"><span class="v ${ok===D.banks.length?'good':'warn'}">${ok===D.banks.length?'✓':'!'} <span class="num">${ok}/${D.banks.length}</span></span><span class="l">مصارف مطابقة</span></div>
+  <div class="hs-i"><span class="v"><span class="num">${items}</span></span><span class="l">بنداً معلّقاً</span></div>
+  <div class="hs-i"><a class="v warn" href="#reports?t=overdue"><span class="num">${old}</span></a><span class="l">أقدم من ${SETTINGS.overdueDays||90} يوماً</span></div>
+ </section>
+
+ <section class="rhub">
+  <div class="rh-head"><div><span class="rh-k">جديد</span><h2>مركز التقارير</h2><p>تقارير جاهزة للطباعة وPDF وExcel بهوية راكان — مرقّمة ومسجّلة تلقائياً</p></div>
+   <a class="rh-btn" href="#reports">فتح مركز التقارير ←</a></div>
+  <div class="rtiles">
+   ${tile('cs','▤','الملخص التجميعي','موقف كل المصارف في صفحتين')}
+   ${tile('sd','≡','تفصيلي قسم','كل حركات قسم مجمّعة حسب المصرف','&k=bank_debits')}
+   ${tile('bsum','🏦','ملخص مصرف','مذكرة رسمية في صفحة واحدة')}
+   ${tile('overdue','⏱','البنود المتأخرة','بنود تحتاج متابعة','&days='+(SETTINGS.overdueDays||90))}
+  </div>
+ </section>
+
+ <h2 class="sec plain">المصارف<span class="aside">اضغط على المصرف لعرض مذكرته</span></h2>
+ <div class="bgrid">`;
  for(const b of D.banks){
   const k=b.bank;
-  if(!b.check){ h+=`<div class="card"><div class="logo-strip"><img src="${esc(k.logo)}" alt="${esc(k.name)}"></div><div class="body"><div class="bname">${esc(k.name)}</div>
-   <div class="acct"><span class="lab">رقم الحساب</span><span class="no num">${esc(k.account)}</span></div></div><div class="card-err">تعذّرت قراءة المذكرة: ${esc(b.sync_error)}</div><div class="foot"><span class="status bad"><span class="ic">!</span>لا توجد بيانات</span></div></div>`; continue;}
-  const tot=b.sections.reduce((a,s)=>a+s.total,0)||1, bal=b.integrity.balanced;
-  const nAdd=b.sections.filter(s=>s.sign=='add').reduce((a,s)=>a+s.count,0), nSub=b.sections.filter(s=>s.sign=='sub').reduce((a,s)=>a+s.count,0);
-  h+=`<a class="card" href="#${esc(k.id)}">
-   <div class="logo-strip"><img src="${esc(k.logo)}" alt="${esc(k.name)}"></div>
-   <div class="body">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="bname">${esc(k.name)}</div><span class="memo-no">تسوية رقم ${b.memo_no}</span></div>
-    <div class="acct"><span class="lab">رقم الحساب</span><span class="no num">${esc(k.account)}</span><span class="copy" title="نسخ رقم الحساب" onclick="copyTxt('${esc(k.account)}',event)">${copyI}</span></div>
-    <div class="iban num">${esc(k.iban)}</div>
-    <div class="period">الفترة <span class="d num">${dmy(b.period[0])}</span> إلى <span class="d num">${dmy(b.period[1])}</span></div>
-    <div class="bal"><div><div class="l">الرصيد الدفتري المعدّل</div><div class="v">${money(b.check.book)}</div></div><div><div class="l">رصيد كشف المصرف</div><div class="v">${money(b.check.bank)}</div></div></div>
-    <div class="mix"><div class="bar">${b.sections.filter(s=>s.total>0).map(s=>`<i style="width:${s.total/tot*100}%;background:${C[s.key]}" title="${esc(s.label)}: ${fmt(s.total)} د.ل"></i>`).join('')}</div>
-     <div class="lg"><span>يضاف: <b class="num">${nAdd}</b> بنداً</span><span>يطرح: <b class="num">${nSub}</b> بنداً</span></div></div>
-   </div>
-   ${b.sync_error?`<div class="card-err">آخر قراءة فشلت — المعروض آخر نسخة سليمة</div>`:''}
-   <div class="foot"><span class="status ${bal?'':'bad'}"><span class="ic">${bal?'✓':'!'}</span>${bal?'مطابقة — الفرق 0.000':'يوجد فرق '+fmt(b.check.book-b.check.bank)}</span><span class="go">عرض المذكرة ←</span></div>
+  if(!b.check){ h+=`<div class="bcard bad"><div class="bl"><img src="${esc(k.logo)}" alt=""></div><b class="bn">${esc(k.short||k.name)}</b><div class="bx">تعذّرت قراءة المذكرة</div></div>`; continue; }
+  const bal=b.integrity.balanced, n=b.sections.reduce((a,s)=>a+s.count,0);
+  h+=`<a class="bcard${bal?'':' bad'}" href="#${esc(k.id)}">
+   <div class="bl"><img src="${esc(k.logo)}" alt="${esc(k.name)}"></div>
+   <div class="bt"><b class="bn">${esc(k.short||k.name)}</b><span class="memo-no">تسوية ${b.memo_no}</span></div>
+   <div class="ba"><span class="num">${esc(k.account)}</span><span class="copy" title="نسخ رقم الحساب" onclick="copyTxt('${esc(k.account)}',event)">${copyI}</span></div>
+   <div class="bv">${money(b.check.bank)}</div>
+   <div class="bp">حتى <span class="num">${dmy(b.period[1])}</span> · <span class="num">${n}</span> بنداً معلّقاً</div>
+   <div class="bf"><span class="st">${bal?'✓ مطابقة':'! فرق '+fmt(b.check.book-b.check.bank)}</span><span class="go">عرض ←</span></div>
+   ${b.sync_error?`<div class="bx">آخر قراءة فشلت — المعروض آخر نسخة سليمة</div>`:''}
   </a>`;
  }
  return h+'</div>';
