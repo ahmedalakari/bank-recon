@@ -1,0 +1,83 @@
+/* ورقة التقرير الرسمية — هوية راكان (شاشة + طباعة A4) */
+.doc{--blue:#0C4CA2;--blue-deep:#08386F;--orange:#F15C22;--ink:#1B2433;--muted:#5B6678;--line:#DCE3EE;--tint:#F2F6FC;--orange-tint:#FEF1EB;--neg:#B23E10;
+ font-family:'Tajawal','Segoe UI',sans-serif;font-size:11.5px;line-height:1.7;color:var(--ink);background:#fff;direction:rtl;
+ -webkit-print-color-adjust:exact;print-color-adjust:exact;width:210mm;min-height:297mm;padding:0 12mm 14mm;box-sizing:border-box;position:relative}
+.doc *{box-sizing:border-box}
+.doc .n{font-variant-numeric:tabular-nums;unicode-bidi:isolate;display:inline-block}
+.doc .c{font-size:.78em;color:var(--muted);margin-inline-start:3px}
+.doc .neg{color:var(--neg)}
+.doc .topbar{height:7px;margin:0 -12mm 10px;background:linear-gradient(to left,var(--blue) 0 72%,var(--orange) 72% 100%)}
+.doc .dh{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:4px 0 10px}
+.doc .dh img{width:150px}
+.doc .meta{text-align:left;font-size:10.5px;color:var(--muted);line-height:1.8}
+.doc .meta b{color:var(--ink)}
+.doc .conf{display:inline-block;border:1.5px solid var(--orange);color:var(--orange);border-radius:99px;padding:1px 10px;font-weight:700;margin-top:3px}
+.doc .tb{padding:12px 0 6px}
+.doc .kick{color:var(--orange);font-weight:700;font-size:12px}
+.doc h1{margin:2px 0 0;color:var(--blue-deep);font-weight:900;font-size:24px;line-height:1.35}
+.doc .sub{margin:2px 0 0;color:var(--muted);font-size:12px}
+.doc .per{display:inline-block;margin-top:8px;background:var(--blue);color:#fff;border-radius:99px;padding:2px 14px;font-size:11px;font-weight:700}
+.doc .per b{color:#FFD2BF;unicode-bidi:isolate;direction:ltr;display:inline-block;margin:0 4px}
+.doc .memo{display:grid;grid-template-columns:70px 1fr;gap:3px 12px;background:var(--tint);border-right:4px solid var(--blue);border-radius:6px;padding:8px 14px;margin:10px 0 4px}
+.doc .memo dt{color:var(--muted)}.doc .memo dd{margin:0;font-weight:700}
+.doc h2{display:flex;align-items:center;gap:8px;color:var(--blue);font-weight:800;font-size:15px;margin:16px 0 8px;break-after:avoid}
+.doc h2 .ci{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;display:inline-grid;place-items:center;font-size:12px;flex:none}
+.doc h2 small{margin-right:auto;font-size:10.5px;color:var(--muted);font-weight:500}
+.doc h3{display:flex;align-items:center;gap:6px;color:var(--blue-deep);font-size:12.5px;margin:12px 0 5px;break-after:avoid}
+.doc h3 small{color:var(--muted);font-weight:500;font-size:10.5px;margin-right:6px}
+.doc .sg{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:4px;color:#fff;font-weight:900;font-size:12px;margin-left:6px;vertical-align:middle}
+.doc .sg.p{background:var(--blue)}.doc .sg.m{background:var(--orange)}
+.doc .kpis{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:10px 0 2px;break-inside:avoid}
+.doc .kpi{padding:8px 12px;border-left:1px solid var(--line)}.doc .kpi:last-child{border-left:0}
+.doc .kpi .l{font-size:10.5px;color:var(--muted)}.doc .kpi .v{font-size:18px;font-weight:800;color:var(--blue-deep);line-height:1.4}.doc .kpi .s{font-size:9.5px;color:var(--muted)}
+.doc .kpi.hero{background:var(--blue)}.doc .kpi.hero .l,.doc .kpi.hero .s,.doc .kpi.hero .c{color:#CFE0F7}.doc .kpi.hero .v{color:#fff}
+.doc table{width:100%;border-collapse:collapse;border:1px solid #C9D3E3;margin:4px 0 6px;font-size:10.5px}
+.doc thead{display:table-header-group}
+.doc th{background:var(--blue);color:#fff;font-weight:700;padding:6px 7px;border:1px solid #3B6DB3;text-align:right;white-space:nowrap}
+.doc td{border:1px solid var(--line);padding:5px 7px;vertical-align:middle;text-align:right;white-space:nowrap}
+.doc td .cnt,.doc .cnt{font-size:9px;color:var(--muted)}
+.doc tbody tr:nth-child(even) td{background:#FAFBFE}
+.doc tr{break-inside:avoid}
+.doc td.bk{font-weight:800;color:var(--blue-deep)}
+.doc td.ctr{text-align:center}.doc td.sm{font-size:9.5px;line-height:1.4}
+.doc .dash{color:#B5BFCE}
+.doc .okc{color:var(--blue);font-weight:800}
+.doc tfoot td{background:var(--orange-tint);border-top:2px solid var(--orange);font-weight:800}
+.doc table.items td:nth-child(3){white-space:normal}
+.doc table.items .w1{width:28px}.doc table.items .w2{width:70px}.doc table.items .w3{width:120px}.doc table.items .w4{width:56px}.doc table.items .w5{width:110px}
+.doc td.ref{font-size:9px;color:var(--muted);white-space:normal;word-break:break-all;text-align:left}
+.doc .note{font-size:9.5px;color:var(--neg)}
+.doc .age{display:inline-block;border-radius:99px;padding:0 7px;font-weight:700;background:var(--tint);color:var(--blue-deep);font-size:9.5px}
+.doc .age.old{background:var(--orange-tint);color:var(--neg)}
+.doc table.recon td:last-child{width:170px}
+.doc table.recon tr.grp td{background:var(--tint);color:var(--blue-deep);font-weight:800}
+.doc table.recon tr.subt td{font-weight:800;border-bottom:1.5px solid var(--blue)}
+.doc .bband{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0 8px;break-inside:avoid}
+.doc .bband img{height:40px;max-width:120px;object-fit:contain}
+.doc .bband b{display:block;color:var(--blue-deep);font-size:13px}.doc .bband span{font-size:10px;color:var(--muted)}
+.doc .bband .bm{margin-right:auto;text-align:left;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.doc .mno{background:var(--orange-tint);color:var(--neg)!important;font-weight:800;border-radius:99px;padding:0 9px}
+.doc .empty{background:var(--tint);border-radius:6px;padding:6px 12px;color:var(--muted);font-size:10.5px;margin:4px 0}
+.doc .call{background:var(--orange-tint);border-right:4px solid var(--orange);border-radius:6px;padding:8px 12px;margin:10px 0;font-size:11px}
+.doc .call b{color:var(--neg)}
+.doc table.grand{margin-top:12px}.doc table.grand td:last-child{width:150px}
+.doc .bank-sec+.bank-sec{break-before:page}
+.doc .sigs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;break-inside:avoid}
+.doc .sig{border-top:1.5px solid var(--ink);padding-top:5px;text-align:center}
+.doc .sig b{display:block;font-size:11.5px}.doc .sig span{font-size:10px;color:var(--muted)}
+@page{size:A4;margin:10mm 0 14mm;
+ @bottom-right{content:"راكان لاستيراد المواد الغذائية والتوزيع — مذكرات التسوية المصرفية";font-family:Tajawal;font-size:8px;color:#5B6678;margin-right:12mm}
+ @bottom-left{content:"صفحة " counter(page) " من " counter(pages);font-family:Tajawal;font-size:8px;color:#5B6678;margin-left:12mm}}
+@media print{body{margin:0;background:#fff}.doc{width:auto;min-height:0;padding-top:0}.doc .topbar{margin-top:0}}
+
+.doc table.tight{font-size:9.8px}.doc table.tight td,.doc table.tight th{padding:5px 5px}
+.doc .kpis+h2{margin-top:14px}
+.doc .cols{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:start}
+.doc .cols table.recon td:last-child{width:130px}
+.doc .sig em{display:block;font-style:normal;font-weight:700;font-size:11px;color:var(--blue-deep);margin-top:22px}
+.doc .endblock{break-inside:avoid}
+
+.doc td.wrap{white-space:normal}
+.doc .tmp{color:var(--orange);font-weight:700}
+.doc table.items td.wrap{min-width:180px}
+.doc .sigs{grid-template-columns:repeat(3,1fr)}
