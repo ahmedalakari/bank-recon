@@ -300,7 +300,75 @@ h2.sec.plain{font-size:20px;color:var(--blue-deep);font-weight:900;margin-top:26
 .bcard .bf{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin:10px -16px 0;padding:9px 16px;font-size:13px;font-weight:800}
 .bcard .st{color:var(--blue)}.bcard.bad .st{color:var(--neg)}.bcard .go{color:var(--orange)}
 .bcard .bx{font-size:12px;color:var(--neg);background:var(--orange-tint);border-radius:8px;padding:4px 8px;margin:6px 0}
-.posb{margin-top:18px;border-radius:20px;background:linear-gradient(135deg,#08386F 0%,#0C4CA2 70%,#1459B8 100%);color:#fff;padding:20px 22px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;position:relative;overflow:hidden}
+.posb{margin-top:18px;border-radius:20px;background:linear-gradient(135deg,#08386F 0%,#0C4CA2 70%,#1459B8 100%);color:#fff;padding:18px 22px 18px;position:relative;overflow:hidden}
+.pb-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+.pb-tabs{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:12px;padding:3px;margin-right:auto}
+.pb-tabs button{border:0;background:none;font:inherit;color:#CFE0F7;font-weight:800;font-size:13px;padding:6px 12px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.pb-tabs button:hover{background:rgba(255,255,255,.08);color:#fff}
+.pb-tabs button.on{background:#fff;color:var(--blue-deep)}
+.pb-tabs button svg{width:15px;height:15px}
+.pb-tabs em{font-style:normal;background:rgba(255,255,255,.18);border-radius:99px;padding:0 7px;font-size:11.5px}
+.pb-tabs button.on em{background:var(--orange);color:#fff}
+.pb-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;position:relative;z-index:1}
+.pb-grid.alt{grid-template-columns:minmax(0,1fr) 230px}
+.pb-pane{margin-top:12px}.pb-pane .pb-grid p{margin-top:0}
+.pb-strip.alt{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
+.pb-b .lg{position:relative}
+.pb-posb{position:absolute;left:3px;bottom:3px;background:var(--orange);color:#fff;border-radius:6px;padding:0 4px 0 3px;font-size:9px;font-weight:900;display:flex;align-items:center;gap:2px;direction:ltr;line-height:1.5}
+.pb-posb svg{width:10px;height:10px}
+.pb-b small i.pr{background:#AFC0D9}.pb-b small b.warnp{color:#FFB4AB}
+.pb-side{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;align-self:stretch;justify-content:center}
+.pb-side .cn{display:flex;flex-wrap:wrap;gap:5px}
+.pb-side .cn span{background:rgba(255,255,255,.14);border-radius:99px;padding:1px 9px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:5px}
+.pb-side .cn i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.pb-side .pb-cta{margin-top:2px}
+.pb-sec{display:block;text-align:center;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font:inherit;font-weight:800;font-size:13px;border-radius:11px;padding:7px 10px;cursor:pointer;text-decoration:none}
+.pb-sec:hover{background:rgba(255,255,255,.1)}
+.pb-src{font-size:11.5px;color:#CFE0F7}
+/* صفحة الموقف المستقل */
+.sv-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 12px}
+.sv-h h2{margin:0;font-size:22px;font-weight:900;color:var(--blue-deep)}
+.sv-h .src{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.sv-h .acts{margin-right:auto;display:flex;gap:6px}
+.sv-kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.sv-kp div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:13px;color:var(--muted)}
+.sv-kp b{display:block;font-size:26px;color:var(--blue-deep);font-weight:900;line-height:1.3}
+.sv-kp .hero{background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#CFE0F7;border:0}.sv-kp .hero b{color:#fff}
+.sv-kp .warn b{color:#B42318}
+.sv-sh{display:flex;align-items:center;gap:8px;margin:8px 0 10px;font-size:18px;font-weight:900;color:var(--blue-deep)}
+.sv-sh small{font-size:12.5px;color:var(--muted);font-weight:500}
+.sv-c{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:2px 10px;font-weight:800;font-size:12px;white-space:nowrap}
+.sv-c i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.sv-c.ok{background:#E5F4EA;color:#0B7A36}.sv-c.wa{background:#FFF2D2;color:#9A6400}.sv-c.la{background:#FCE9E7;color:#B42318}.sv-c.pr{background:#EEF1F6;color:#5B6678}
+.sv-posi{display:inline-flex;align-items:center;gap:4px;background:var(--orange-tint);color:var(--neg);border-radius:8px;padding:1px 8px;font-weight:900;font-size:12px;direction:ltr}
+.sv-posi svg{width:15px;height:15px}
+.sv-lg{display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}
+.sv-lg img{width:100%;height:100%;object-fit:contain;display:block}
+.sv-mono{display:flex;align-items:center;gap:6px;color:var(--blue-deep);font-weight:900;font-size:13px}
+.sv-mono b{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}
+.sv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sv-bk{background:#fff;border:1px solid var(--line);border-top:4px solid #AFC0D9;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.sv-bk.ok{border-top-color:#0B7A36}.sv-bk.wa{border-top-color:#E8A317}.sv-bk.la{border-top-color:#B42318}
+.sv-bk .sv-lg{height:46px;justify-content:flex-start}.sv-bk .sv-lg img{object-position:right}
+.sv-bk .rw{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.sv-bk .rw b{color:var(--ink)}.sv-bk .nm{font-weight:900;color:var(--blue-deep);font-size:15px}
+.sv-bk .pb{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.sv-bad{color:#B42318!important;font-weight:800}
+.sv-ents{display:grid;gap:12px}
+.sv-ent{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.sv-ent .eh{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--tint);border-bottom:1px solid var(--line);font-weight:900;color:var(--blue-deep);font-size:15px}
+.sv-ent .eh small{margin-right:auto;color:var(--muted);font-weight:700;font-size:12px}
+.sv-pr{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line)}.sv-pr:last-child{border:0}
+.sv-pos{position:relative;flex:none}
+.sv-pos .sv-lg{width:84px;height:42px;border:1px solid var(--line);border-radius:9px;padding:3px}
+.sv-pos .pbg{position:absolute;left:-6px;bottom:-6px;background:var(--orange);color:#fff;border-radius:7px;padding:1px 5px 1px 4px;font-size:9.5px;font-weight:900;display:flex;align-items:center;gap:2px;border:2px solid #fff;direction:ltr}
+.sv-pos .pbg svg{width:11px;height:11px}
+.sv-pr .i{flex:1;display:flex;flex-direction:column}.sv-pr .i b{font-size:14px}.sv-pr .i span{font-size:12px;color:var(--muted)}
+.sv-dy{text-align:center;min-width:62px}.sv-dy b{display:block;font-size:21px;font-weight:900;line-height:1}.sv-dy span{font-size:10.5px;color:var(--muted)}
+.sv-dy.ok b{color:#0B7A36}.sv-dy.wa b{color:#9A6400}.sv-dy.la b{color:#B42318}
+.sv-legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:14px}
+.sv-empty{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:30px;text-align:center;color:var(--muted)}
+@media screen and (max-width:1100px){.sv-grid{grid-template-columns:repeat(2,1fr)}.sv-ents{grid-template-columns:1fr!important}.sv-kp{grid-template-columns:repeat(2,1fr)}.pb-grid.alt{grid-template-columns:1fr}}
 .posb::after{content:"";position:absolute;left:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 70%)}
 .pb-k{display:inline-block;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:middle}
 .posb h2{margin:0;font-size:24px;font-weight:900;display:inline;vertical-align:middle}
@@ -339,7 +407,7 @@ h2.sec.plain{font-size:20px;color:var(--blue-deep);font-weight:900;margin-top:26
 .nav a[data-r="reports"]{background:var(--orange-tint);color:var(--neg)}
 .nav a[data-r="reports"].on{background:var(--orange);color:#fff;box-shadow:none}
 @media screen and (max-width:1200px){.bgrid{grid-template-columns:repeat(3,1fr)}.rtiles{grid-template-columns:repeat(2,1fr)}.posb{grid-template-columns:1fr}.pb-lays{flex-wrap:wrap}}
-@media screen and (max-width:860px){.pb-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.pb-lays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pb-l{width:auto}.pb-l .ds{display:none}.pb-l .ac a,.pb-l .ac button{font-size:11px;white-space:nowrap;padding:6px 0}.posb h2{font-size:21px}.hstat{grid-template-columns:repeat(3,1fr);gap:8px}.hs-hero{grid-column:1/-1}.hs-i{padding:10px 12px}.hs-i .v{font-size:21px}.hs-i .l{font-size:11.5px}.bgrid{grid-template-columns:1fr 1fr}.rh-head{flex-wrap:wrap}.rh-btn{margin-right:0;width:100%;text-align:center}.hs-hero .v{font-size:24px}}
+@media screen and (max-width:860px){.pb-tabs{margin-right:0;width:100%;overflow-x:auto}.pb-tabs button{white-space:nowrap;padding:6px 9px;font-size:12px}.pb-strip.alt{grid-template-columns:repeat(3,minmax(0,1fr))}.pb-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.pb-lays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pb-l{width:auto}.pb-l .ds{display:none}.pb-l .ac a,.pb-l .ac button{font-size:11px;white-space:nowrap;padding:6px 0}.posb h2{font-size:21px}.hstat{grid-template-columns:repeat(3,1fr);gap:8px}.hs-hero{grid-column:1/-1}.hs-i{padding:10px 12px}.hs-i .v{font-size:21px}.hs-i .l{font-size:11.5px}.bgrid{grid-template-columns:1fr 1fr}.rh-head{flex-wrap:wrap}.rh-btn{margin-right:0;width:100%;text-align:center}.hs-hero .v{font-size:24px}}
 
 #printArea{display:none}
 @media screen and (max-width:860px){.rc,.set{grid-template-columns:1fr}.cat{position:static}.nav{order:3;width:100%;margin:0}.frow{grid-template-columns:90px 1fr 1fr 50px}}
@@ -508,14 +576,60 @@ function posBanner(bs){
  const L=[['board','لوحة المكتب','ورقة بالعرض للتعليق على الحائط','<div class="mini land"><div class="h"></div><div class="cols"><i></i><i></i><i></i><i></i><i></i></div></div>'],
   ['formal','رسمي للإدارة','مصفوفة + ملاحظات + توقيعات','<div class="mini port"><div class="h"></div><div class="tb"><i><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i></div></div>'],
   ['cards','بطاقات المصارف','شريط لكل مصرف بأعمار البنود','<div class="mini port"><div class="h"></div><div class="bd"><i></i><i></i><i></i><i></i><i></i></div></div>']];
- return `<section class="posb"><div style="position:relative;z-index:1">
-   <span class="pb-k">للطباعة والعرض</span><h2>موقف المصارف</h2>
+ const SM=RR.stModel(D,{fresh:SETTINGS.freshDays,stale:SETTINGS.staleDays});
+ const tabs=[{id:'memo',ic:'🏦',l:'مذكرات التسوية',n:P.rows.length}];
+ if(SM){ SM.banks.forEach((g,i)=>tabs.push({id:'b'+i,ic:'',l:g.title,n:g.items.length})); if(SM.pos.length) tabs.push({id:'pos',ic:RR.POS_SVG,l:'نقاط البيع POS',n:SM.allPos.length}); }
+ let cur='memo'; try{ cur=localStorage.getItem('rr_ptab')||'memo'; }catch(e){} if(!tabs.some(t=>t.id===cur)) cur='memo';
+ const tabBar=tabs.length>1?`<div class="pb-tabs" role="tablist">${tabs.map(t=>`<button role="tab" class="${t.id===cur?'on':''}" data-t="${t.id}" onclick="pbTab('${t.id}')">${t.ic}${esc(t.l)} <em class="num">${t.n}</em></button>`).join('')}</div>`:'';
+ const dot={ok:'#3BD07A',wa:'#FFC24A',la:'#FF6B5E',pr:'#AFC0D9'};
+ const lgc=(x,pos)=>`<span class="lg">${x.logo?`<img src="${esc(x.logo)}" alt="">`:`<b style="color:var(--blue-deep)">${esc(x.short)}</b>`}${pos?`<span class="pb-posb">${RR.POS_SVG}POS</span>`:''}</span>`;
+ const sub=x=>x.prob?`<i class="la"></i><b class="warnp">⚠ ${esc(x.prob)}</b>`:`<i class="${x.k}"></i>${x.days!=null?`<span class="num">${x.days}</span> يوماً · ${esc(x.label)}`:esc(x.label)}`;
+ const cnt=c=>`<div class="cn">${[['ok','محدّثة'],['wa','تقترب'],['la','متأخرة'],['pr','قيد الإجراء']].filter(([k])=>c[k]).map(([k,l])=>`<span><i style="background:${dot[k]}"></i>${c[k]} ${l}</span>`).join('')}${c.prob?`<span><i style="background:#FF6B5E"></i>${c.prob} بها مشاكل</span>`:''}</div>`;
+ const side=c=>`<div class="pb-side">${cnt(c)}<a class="pb-cta" href="#status">فتح الموقف المستقل ←</a><button class="pb-sec" onclick="issue({t:'st'},'print',event)">🖨 طباعة الموقف</button><span class="pb-src">من ملف «${esc((SM.file||{}).name||'')}»${SM.error?' — ⚠ آخر قراءة فشلت':''}</span></div>`;
+ const altPanes=SM?[...SM.banks.map((g,i)=>`<div class="pb-pane" data-p="b${i}" ${cur==='b'+i?'':'hidden'}><div class="pb-grid alt"><div>
+    <p>حسابات ${esc(g.entity)} — آخر تسوية والمشاكل لكل مصرف كما في ملف الموقف</p>
+    <div class="pb-strip alt">${g.items.map(x=>`<a class="pb-b" href="#status">${lgc(x)}<span>${esc(x.short)}<small>${sub(x)}</small></span></a>`).join('')}</div></div>${side({ok:g.items.filter(x=>x.k==='ok').length,wa:g.items.filter(x=>x.k==='wa').length,la:g.items.filter(x=>x.k==='la').length,pr:g.items.filter(x=>x.k==='pr').length,prob:g.items.filter(x=>x.prob).length})}</div></div>`),
+   SM.pos.length?`<div class="pb-pane" data-p="pos" ${cur==='pos'?'':'hidden'}><div class="pb-grid alt"><div>
+    <p>نقاط البيع في ${SM.pos.length} جهات (${SM.pos.map(g=>esc(g.entity)).join('، ')}) — مرتبة حسب الجهة</p>
+    <div class="pb-strip alt">${SM.allPos.map(x=>`<a class="pb-b" href="#status">${lgc(x,1)}<span>${esc(x.short)}<small>${x.prob?sub(x):`<i class="${x.k}"></i>${esc(x.entity)} · ${x.days!=null?`<span class="num">${x.days}</span> يوماً`:esc(x.label)}`}</small></span></a>`).join('')}</div></div>${side(SM.cp)}</div></div>`:''].join(''):'';
+ return `<section class="posb"><div class="pb-top"><div><span class="pb-k">للطباعة والعرض</span><h2>موقف المصارف</h2></div>${tabBar}</div>
+  <div class="pb-pane" data-p="memo" ${cur==='memo'?'':'hidden'}><div class="pb-grid"><div style="position:relative;z-index:1">
    <p>حالة كل مصرف وقسم وتاريخ آخر تسوية — ورقة واحدة بهوية راكان جاهزة للطباعة والتعليق في المكتب</p>
    <div class="pb-strip">${P.rows.map(r=>`<a class="pb-b" href="#${esc(r.b.bank.id)}"><span class="lg"><img src="${esc(r.b.bank.logo)}" alt=""></span><span>${esc(r.b.bank.short)}<small><i class="${r.ov}"></i>${ST[r.ov]} · <span class="num">${r.since??'—'}</span> يوماً</small></span></a>`).join('')}</div>
    <div class="pb-meta">الأقسام المُسوّاة <b class="num">${P.K.okSec}</b> من <b class="num">${P.K.secs}</b> · بنود أقدم من ${P.OD} يوماً <b class="num">${P.K.late}</b> · أرصدة مطابقة <b class="num">${P.K.match}/${P.K.n}</b></div></div>
   <div style="position:relative;z-index:1"><div class="pb-lays">${L.map(([k,n,d,th])=>`<div class="pb-l"><a class="th" href="#reports?t=pos&lay=${k}" title="معاينة ${n}">${th}</a><a class="nm" href="#reports?t=pos&lay=${k}">${n}</a><span class="ds">${d}</span>
     <div class="ac"><a href="#reports?t=pos&lay=${k}">عرض</a><button onclick="issue({t:'pos',lay:'${k}'},'print',event)">🖨 طباعة</button></div></div>`).join('')}</div>
-   <a class="pb-cta" href="#reports?t=pos">فتح موقف المصارف ←</a></div></section>`;
+   <a class="pb-cta" href="#reports?t=pos">فتح موقف المصارف ←</a></div></div></div>${altPanes}</section>`;
+}
+function pbTab(t){ try{localStorage.setItem('rr_ptab',t)}catch(e){}
+ document.querySelectorAll('.pb-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ document.querySelectorAll('.pb-pane').forEach(p=>p.hidden=p.dataset.p!==t); }
+function statusView(){
+ const S=RR.stModel(D,{fresh:SETTINGS.freshDays,stale:SETTINGS.staleDays});
+ const crumbs=`<nav class="crumbs"><a href="#">الرئيسية</a> ‹ الموقف المستقل ونقاط البيع</nav>`;
+ if(!S) return crumbs+`<div class="sv-empty" style="margin-top:16px"><b style="color:var(--blue-deep);font-size:17px">لم يُقرأ ملف الموقف بعد</b><br>ضع ملف «موقف مصارف الزهراء و حركات نقاط البيع» في مجلد «مصارف» بجانب مجلدات المصارف، وسيظهر هنا تلقائياً بعد المزامنة التالية.</div>`;
+ const c=(k,l)=>`<span class="sv-c ${k}"><i></i>${esc(l)}</span>`;
+ const lg=x=>`<div class="sv-lg">${x.logo?`<img src="${esc(x.logo)}" alt="">`:`<span class="sv-mono"><b>${esc((x.short||'?').replace(/^ال/,'')[0]||'?')}</b>${esc(x.short)}</span>`}</div>`;
+ const P=RR.POS_SVG, pi=`<span class="sv-posi">${P}POS</span>`;
+ const mod=S.file&&S.file.modified?S.file.modified.replace('T',' ').slice(0,16):'';
+ let h=crumbs+`<div class="sv-h"><h2>الموقف المستقل — ${esc(S.banks.map(g=>g.title).join('، ')||'المصارف')} ونقاط البيع</h2><span class="src">المصدر: ${esc((S.file||{}).name||'')}${mod?` · آخر تعديل <span class="num">${esc(mod)}</span>`:''}</span>
+  <div class="acts"><button class="icon-btn" onclick="issue({t:'st'},'print',event)">🖨 طباعة</button><button class="icon-btn pri" onclick="issue({t:'st'},'pdf',event)">⤓ PDF</button><button class="icon-btn acc" onclick="issue({t:'st'},'xlsx',event)">⤓ Excel</button></div></div>`;
+ if(S.error) h+=`<div class="status-line bad">⚠ آخر قراءة لملف الموقف فشلت (${esc(S.error)}) — المعروض آخر نسخة سليمة</div>`;
+ const old=S.oldestPos;
+ h+=`<div class="sv-kp"><div class="hero">مصارف ${esc(S.banks.map(g=>g.entity).join('، ')||'')}<b class="num">${S.allBanks.length}</b>${S.cb.pr?`${S.cb.pr} قيد الإجراء`:`${S.cb.ok} محدّثة`}</div>
+  <div>نقاط البيع POS<b class="num">${S.allPos.length}</b>في ${S.pos.length} جهات</div>
+  <div>نقاط محدّثة (حتى ${S.FR} يوماً)<b class="num" style="color:#0B7A36">${S.cp.ok}</b>من ${S.allPos.length}</div>
+  <div class="${S.cp.la?'warn':''}">نقاط متأخرة (أكثر من ${S.STL} يوماً)<b class="num">${S.cp.la}</b>${S.cp.la&&old?`${esc(old.short)} · ${esc(old.entity)} — منذ ${old.days} يوماً`:'لا توجد'}</div></div>`;
+ S.banks.forEach(g=>{ h+=`<div class="sv-sh">🏦 ${esc(g.title)} <small>${g.items.length} مصارف · من ورقة «${esc(g.title)}»</small></div><div class="sv-grid">${g.items.map(x=>`<div class="sv-bk ${x.k}">${lg(x)}
+   <div class="rw"><span class="nm">مصرف ${esc(x.short)}</span>${c(x.k,x.label)}</div>
+   <div class="rw"><span>آخر تسوية</span><b class="num">${x.date?dmy(x.date):'—'}</b></div>${x.days!=null?`<div class="rw"><span>منذ</span><b>${x.days} يوماً</b></div>`:''}
+   <div class="pb ${x.prob?'sv-bad':''}">المشاكل: ${esc(x.prob||'لا توجد')}</div></div>`).join('')}</div>`; });
+ if(S.pos.length) h+=`<div class="sv-sh" style="margin-top:18px">${pi} نقاط البيع حسب الجهة <small>${S.allPos.length} نقاط · من أوراق «${S.pos.map(g=>esc(g.title)).join(' / ')}»</small></div>
+  <div class="sv-ents" style="grid-template-columns:repeat(${Math.min(3,S.pos.length)},1fr)">${S.pos.map(g=>`<div class="sv-ent"><div class="eh">${pi} ${esc(g.entity)}<small>${g.items.length} ${g.items.length===1?'نقطة':'نقاط'}</small></div>
+   ${g.items.map(x=>`<div class="sv-pr"><div class="sv-pos">${lg(x)}<span class="pbg">${P}POS</span></div><div class="i"><b>مصرف ${esc(x.short)}</b><span>آخر تسوية <span class="num">${x.date?dmy(x.date):'—'}</span> · المشاكل: <span class="${x.prob?'sv-bad':''}">${esc(x.prob||'لا توجد')}</span></span></div>
+    <div class="sv-dy ${x.k}">${x.days!=null?`<b class="num">${x.days}</b><span>يوماً · ${esc(x.label)}</span>`:c(x.k,x.label)}</div></div>`).join('')}</div>`).join('')}</div>`;
+ h+=`<div class="sv-legend">${c('ok',`محدّثة: حتى ${S.FR} يوماً`)} ${c('wa',`تقترب: ${S.FR+1}–${S.STL} يوماً`)} ${c('la',`متأخرة: أكثر من ${S.STL} يوماً`)} ${c('pr','قيد الإجراء: لم يُسجَّل تاريخ بعد')} <span>· الحدود قابلة للتعديل من الإعدادات</span></div>`;
+ return h;
 }
 function home(){
  const bs=D.banks.filter(b=>b.check);
@@ -774,7 +888,7 @@ function reportsView(q){
  RSPEC={t,b:q.get('b')||ids.join(','),bank:q.get('bank')||ids[0],k:q.get('k')||'bank_credits',days:Number(q.get('days')||SETTINGS.overdueDays||90),lay:['board','formal','cards'].includes(q.get('lay'))?q.get('lay'):'board',
   memo:q.has('memo')?q.get('memo')==='1':undefined,sig:q.has('sig')?q.get('sig')==='1':undefined};
  const groups={}; Object.entries(RR.TYPES).forEach(([k,v])=>(groups[v.g]=groups[v.g]||[]).push([k,v]));
- const icons={pos:'◧',cs:'▤',cd:'☰',ss:'±',sd:'≡',bsum:'🏦',bdet:'📄',overdue:'⏱'};
+ const icons={pos:'◧',st:'🏪',cs:'▤',cd:'☰',ss:'±',sd:'≡',bsum:'🏦',bdet:'📄',overdue:'⏱'};
  const cat=Object.entries(groups).map(([g,arr])=>`<h4>${g}</h4>`+arr.map(([k,v])=>`<a class="ri ${k===t?'on':''}" href="#reports?${rq({...RSPEC,t:k})}"><span class="ic">${icons[k]}</span><div><b>${v.t}</b><span>${v.d}</span></div></a>`).join('')).join('');
  const sel=new Set(String(RSPEC.b).split(','));
  const multiBank=['pos','cs','cd','ss','sd','overdue'].includes(t), oneBank=['bsum','bdet'].includes(t);
@@ -787,7 +901,8 @@ function reportsView(q){
  if(t==='pos') f.push(`<div class="fg"><label>النموذج</label><span class="seg">${[['board','لوحة المكتب'],['formal','رسمي'],['cards','بطاقات']].map(([k,n])=>`<button class="${RSPEC.lay===k?'on':''}" onclick="rSet('lay','${k}')">${n}</button>`).join('')}</span></div>`);
  if(t==='overdue') f.push(`<div class="fg"><label>أقدم من</label><select class="fsel" onchange="rSet('days',this.value)">${[30,60,90,180,365].map(d=>`<option value="${d}" ${d===RSPEC.days?'selected':''}>${d} يوماً</option>`).join('')}</select></div>`);
  const memoOn=RSPEC.memo??SETTINGS.memo.show, sigOn=RSPEC.sig??SETTINGS.showSignatures;
- if(t!=='pos') f.push(`<label class="tog"><input type="checkbox" ${memoOn?'checked':''} onchange="rSet('memo',this.checked?'1':'0')">كتلة «إلى / من / الموضوع»</label>`);
+ if(t!=='pos'&&t!=='st') f.push(`<label class="tog"><input type="checkbox" ${memoOn?'checked':''} onchange="rSet('memo',this.checked?'1':'0')">كتلة «إلى / من / الموضوع»</label>`);
+ if(t==='st') f.push(`<div class="fg"><label>المصدر</label><span style="font-size:13px;color:var(--muted)">${esc(((D.status||{}).file||{}).name||'لم يُقرأ ملف الموقف بعد')}</span></div>`);
  if(t!=='pos'||RSPEC.lay==='formal') f.push(`<label class="tog"><input type="checkbox" ${sigOn?'checked':''} onchange="rSet('sig',this.checked?'1':'0')">التوقيعات</label>`);
  const sp=specStr(RSPEC);
  return `<nav class="crumbs"><a href="#">الرئيسية</a> ‹ مركز التقارير</nav>
@@ -811,7 +926,7 @@ function afterReports(){
  const doc=paper.querySelector('.doc'); const w=paper.clientWidth-44, dw=doc.offsetWidth; const sc=Math.min(1,w/dw);
  doc.style.zoom=sc;
  const its=M.sheets.reduce((a,s)=>a+s.blocks.filter(b=>b.t==='table'&&b.cls==='items').reduce((x,b)=>x+b.rows.length,0),0);
- $('#rmeta').textContent=M.pos?`${M.banksLabel} · ${M.pos.lay==='board'?'A4 بالعرض':'A4 بالطول'} · المعاينة بنفس شكل الطباعة`:`${M.banksLabel}${its?' · '+its+' بنداً':''} · المعاينة بنفس شكل الطباعة`;
+ $('#rmeta').textContent=M.st!==undefined?`${M.st?M.st.allBanks.length+' مصارف · '+M.st.allPos.length+' نقاط بيع':'لم يُقرأ الملف'} · A4 بالطول · المعاينة بنفس شكل الطباعة`:M.pos?`${M.banksLabel} · ${M.pos.lay==='board'?'A4 بالعرض':'A4 بالطول'} · المعاينة بنفس شكل الطباعة`:`${M.banksLabel}${its?' · '+its+' بنداً':''} · المعاينة بنفس شكل الطباعة`;
 }
 
 /* ═════════ صفحة الإعدادات ═════════ */
@@ -874,11 +989,12 @@ function route(keep){
  let view='home';
  if(path==='reports'){ view='reports'; $('#app').innerHTML=reportsView(new URLSearchParams(qs||'')); afterReports(); }
  else if(path==='settings'){ view='settings'; $('#app').innerHTML=settingsView(); afterSettings(); }
+ else if(path==='status'){ view='status'; $('#app').innerHTML=statusView(); }
  else if(D.banks.some(b=>b.bank.id===path)){ view='bank'; $('#app').innerHTML=bank(path); }
  else $('#app').innerHTML=home();
- document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===view||(view==='bank'&&a.dataset.r==='home')));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===view||((view==='bank'||view==='status')&&a.dataset.r==='home')));
  const bk=D.banks.find(b=>b.bank.id===path);
- document.title=(bk?bk.bank.name+' — ':view==='reports'?'مركز التقارير — ':view==='settings'?'الإعدادات — ':'')+'مذكرات التسوية المصرفية | راكان';
+ document.title=(bk?bk.bank.name+' — ':view==='reports'?'مركز التقارير — ':view==='settings'?'الإعدادات — ':view==='status'?'الموقف المستقل ونقاط البيع — ':'')+'مذكرات التسوية المصرفية | راكان';
  keep?scrollTo(0,y):scrollTo(0,0);
 }
 addEventListener('hashchange',()=>route());

@@ -11,6 +11,7 @@ window.RR = (() => {
   const AGE = [['حتى 30 يوماً', 0, 30], ['31–90 يوماً', 31, 90], ['91–180 يوماً', 91, 180], ['181–365 يوماً', 181, 365], ['أكثر من سنة', 366, 1e9]];
   const TYPES = {
     pos: { t: 'موقف المصارف', g: 'لوحة الموقف', d: 'حالة كل مصرف وقسم — للطباعة والعرض في المكتب' },
+    st: { t: 'الموقف المستقل ونقاط البيع', g: 'لوحة الموقف', d: 'مصارف الزهراء ونقاط البيع POS لكل جهة' },
     cs: { t: 'الملخص التجميعي', g: 'تجميعية', d: 'موقف كل مصرف + الأقسام + الأعمار' },
     cd: { t: 'التفصيلي التجميعي', g: 'تجميعية', d: 'كل البنود لكل المصارف' },
     ss: { t: 'ملخص قسم', g: 'حسب القسم', d: 'توزيع القسم على المصارف + أكبر البنود' },
@@ -79,6 +80,35 @@ window.RR = (() => {
   ], { label: 'رصيد الإقفال الدفتري', vals: { amount: b.summary.book_closing } }, 'recon');
   const agingTable = (rowsSpec) => TBL([C(rowsSpec.first, 'name', 'bank', { xw: 16 }), ...AGE.map((a, i) => C(a[0], 'a' + i, 'money0c', { xw: 15 })), ...(rowsSpec.extra || [])],
     rowsSpec.rows, rowsSpec.foot);
+
+
+  /* ───────── الموقف المستقل ونقاط البيع (ملف «موقف مصارف الزهراء و حركات نقاط البيع») ───────── */
+  const BANK_IDS = { 'النوران': 'nuran', 'التجاري': 'tejari', 'التجاري الوطني': 'tejari', 'الاسلامي': 'islamic', 'الاسلامي الليبي': 'islamic', 'الجمهورية': 'jumhouria',
+    'الاندلس': 'andalus', 'اليقين': 'yaqeen', 'الصحاري': 'sahara', 'المتحد': 'muttahid', 'المتحد للتجارة والاستثمار': 'muttahid', 'الواحة': 'waha', 'الوحدة': 'wahda' };
+  const bankKey = n => String(n || '').replace(/[إأآ]/g, 'ا').replace(/ـ/g, '').replace(/^\s*(مصرف|مصر|بنك)\s+/, '').split(/\s*[-–(]/)[0].trim();
+  const bankLogo = n => { const k = bankKey(n), id = BANK_IDS[k] || BANK_IDS[k.split(' ')[0]]; return id ? `assets/banks/${id}.webp` : ''; };
+  const bankShort = n => bankKey(n).replace(/[اإأ]/g, m => m) || n;
+  const NO_PROB = /^(لا\s*توجد|لايوجد|لا\s*يوجد|لا شيء|-|—|0)?$/;
+  function stModel(D, o = {}) {
+    const st = D && D.status; if (!st || !st.groups) return null;
+    const FR = Number(o.fresh || 15), STL = Math.max(FR + 1, Number(o.stale || 30));
+    const td = o.today ? new Date(o.today + 'T00:00:00') : new Date(); td.setHours(0, 0, 0, 0);
+    const it = x => {
+      const days = x.date ? Math.max(0, Math.round((td - new Date(x.date + 'T00:00:00')) / 864e5)) : null;
+      const k = days == null ? 'pr' : days <= FR ? 'ok' : days <= STL ? 'wa' : 'la';
+      const prob = NO_PROB.test((x.problems || '').trim()) ? '' : x.problems.trim();
+      return { ...x, short: String(x.bank || '').replace(/^\s*(مصرف|مصر|بنك)\s+/, '').trim() || x.bank, logo: bankLogo(x.bank), days, k, label: days == null ? (x.text || 'لا يوجد تاريخ') : { ok: 'محدّثة', wa: 'تقترب', la: 'متأخرة' }[k], prob };
+    };
+    const banks = st.groups.filter(g => g.kind === 'banks').map(g => ({ ...g, items: g.items.map(it) }));
+    const pos = st.groups.filter(g => g.kind === 'pos').map(g => ({ ...g, items: g.items.map(it) }));
+    const allPos = pos.flatMap(g => g.items.map(x => ({ ...x, entity: g.entity })));
+    const allBanks = banks.flatMap(g => g.items);
+    const cnt = a => ({ ok: a.filter(x => x.k === 'ok').length, wa: a.filter(x => x.k === 'wa').length, la: a.filter(x => x.k === 'la').length, pr: a.filter(x => x.k === 'pr').length, prob: a.filter(x => x.prob).length });
+    const p2 = n => String(n).padStart(2, '0');
+    return { banks, pos, allPos, allBanks, cb: cnt(allBanks), cp: cnt(allPos), FR, STL, file: st.file, error: st.error,
+      today: `${p2(td.getDate())}/${p2(td.getMonth() + 1)}/${td.getFullYear()}`,
+      oldestPos: allPos.filter(x => x.days != null).sort((a, c) => c.days - a.days)[0] };
+  }
 
   /* ───────── بناء التقارير ───────── */
   function build(type, D, o = {}) {
@@ -233,6 +263,25 @@ window.RR = (() => {
         { t: 'note', text: notes.map(n => `${n.h}: ${n.t}${n.v != null ? ' ' + fmt(n.v, 2) + ' د.ل' + (n.t2 || '') : ''}`).join(' — ') },
         { t: 'empty', text: `دليل الحالة: مُسوّى = لا بنود معلّقة · ضمن المدة = كل البنود حتى ${FU} يوماً · متابعة = أقدم بند ${FU + 1}–${OD} يوماً · متأخر = يوجد بند أقدم من ${OD} يوماً` }]);
     }
+
+    if (type === 'st') {
+      const S = stModel(D, { fresh: o.fresh, stale: o.stale, today: o.today });
+      M.period = null; M.banksLabel = 'مصارف الزهراء ونقاط البيع';
+      Object.assign(M, { kicker: 'الموقف المستقل — للعرض والمتابعة', title: 'موقف مصارف الزهراء ونقاط البيع POS', file: 'الموقف_المستقل_ونقاط_البيع', st: S });
+      if (S) {
+        const ent = S.banks.map(g => g.entity).join('، ');
+        M.kpis = [{ l: `مصارف ${ent || 'الزهراء'}`, v: S.allBanks.length, t: 'int', s: S.cb.pr ? `${S.cb.pr} قيد الإجراء` : `${S.cb.ok} محدّثة` },
+          { l: 'نقاط البيع POS', v: S.allPos.length, t: 'int', s: `في ${S.pos.length} جهات` },
+          { l: `نقاط محدّثة (حتى ${S.FR} يوماً)`, v: S.cp.ok, t: 'int' }, { l: `نقاط متأخرة (أكثر من ${S.STL} يوماً)`, v: S.cp.la, t: 'int' }];
+        const blocks = [];
+        S.banks.forEach(g => blocks.push(H2(g.title, `${g.items.length} مصارف`), TBL([C('المصرف', 'name', 'bank', { xw: 22 }), C('آخر تسوية', 'date', 'date', { center: true, xw: 14 }), C('منذ (يوم)', 'days', 'int', { center: true, xw: 10 }), C('الحالة', 'label', 'text', { center: true, xw: 16 }), C('المشاكل', 'prob', 'wrap', { xw: 40 })],
+          g.items.map(x => ({ name: x.bank, date: x.date, days: x.days ?? '—', label: x.label, prob: x.prob || 'لا توجد' })))));
+        blocks.push(H2('نقاط البيع POS حسب الجهة', `${S.allPos.length} نقاط`), TBL([C('الجهة', 'ent', 'bank', { xw: 14 }), C('المصرف', 'name', 'text', { xw: 22 }), C('آخر تسوية', 'date', 'date', { center: true, xw: 14 }), C('منذ (يوم)', 'days', 'int', { center: true, xw: 10 }), C('الحالة', 'label', 'text', { center: true, xw: 14 }), C('المشاكل', 'prob', 'wrap', { xw: 36 })],
+          S.allPos.map(x => ({ ent: x.entity, name: x.bank, date: x.date, days: x.days ?? '—', label: x.label, prob: x.prob || 'لا توجد' }))));
+        blocks.push({ t: 'empty', text: `المصدر: ${(S.file || {}).name || ''} — دليل الحالة: محدّثة حتى ${S.FR} يوماً · تقترب ${S.FR + 1}–${S.STL} يوماً · متأخرة أكثر من ${S.STL} يوماً` });
+        one('الموقف المستقل', blocks);
+      } else one('الموقف المستقل', [{ t: 'empty', text: 'لم يُقرأ ملف الموقف بعد — تأكد من وجود الملف في مجلد «مصارف» وتشغيل المزامنة' }]);
+    }
     M.typeLabel = (TYPES[type] || { t: 'قسم من مذكرة' }).t;
     return M;
   }
@@ -300,6 +349,7 @@ window.RR = (() => {
   function toHTML(M, S, meta) {
     S = { ...DEFAULT_SETTINGS, ...(S || {}) };
     if (M.type === 'pos') return posHTML(M, S, meta);
+    if (M.type === 'st') return stHTML(M, S, meta);
     const showSig = meta.signatures ?? S.showSignatures;
     const showMemo = (meta.memo ?? (S.memo && S.memo.show)) && M.subject;
     const sigs = (S.signatures || []).filter(s => s.show !== false);
@@ -383,6 +433,34 @@ window.RR = (() => {
       </div>`).join('') + legend + `<div class="qkey">شريط الأعمار:<span><i class="b1"></i>حتى ${P.FU} يوماً</span><span><i class="b2"></i>${P.FU + 1}–${P.OD} يوماً</span><span><i class="b3"></i>أكثر من ${P.OD} يوماً</span><span>· الدائرة = عدد الأيام منذ آخر تسوية</span></div>`;
     }
     return `<article class="doc pos ${lay}${lay === 'board' ? ' land' : ''}">${head}${body}</article>`;
+  }
+
+
+  /* ═════════ تقرير «الموقف المستقل ونقاط البيع» (A4 بالطول) ═════════ */
+  const POS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><rect x="8" y="5" width="8" height="5" rx="1"/><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01"/></svg>';
+  const stLogo = (x, cls = '') => `<div class="slg ${cls}">${x.logo ? `<img src="${esc(x.logo)}" alt="">` : `<span class="mono"><b>${esc((x.short || '?').replace(/^ال/, '')[0] || '?')}</b>${esc(x.short)}</span>`}</div>`;
+  const stPosLogo = x => `<div class="spos">${stLogo(x)}<span class="posb">${POS_SVG}POS</span></div>`;
+  const stChip = x => `<span class="qst ${x.k}">${x.k === 'pr' ? '' : ''}${esc(x.label)}</span>`;
+  function stHTML(M, Sx, meta) {
+    const S = M.st;
+    const head = `<div class="topbar"></div><header class="qhd"><div class="qlg"><img src="assets/rakan.webp" alt="راكان"></div>
+      <div class="tt"><div class="kick">${esc(M.kicker)}</div><h1>${esc(M.title)}</h1><span class="asof">الموقف حتى <b class="n">${S ? S.today : ''}</b></span></div>
+      <div class="meta"><div>رقم التقرير: <b class="n">${esc(meta.number || '—')}</b>${meta.temp ? ' <span class="tmp">(مؤقت)</span>' : ''}</div><div>تاريخ الإصدار: <b class="n">${esc(meta.issued)}</b></div><div>آخر مزامنة: <b class="n">${esc(meta.synced)}</b></div><span class="conf">سري — للاستخدام الداخلي</span></div></header>`;
+    if (!S) return `<article class="doc pos st">${head}<div class="empty">لم يُقرأ ملف الموقف بعد.</div></article>`;
+    const sum = `<div class="qsum" style="grid-template-columns:1.15fr 1fr 1fr 1fr">${M.kpis.map((k, i) => `<div class="${i === 0 ? 'hero' : i === 3 && k.v ? 'warn' : ''}"><div class="l">${esc(k.l)}</div><div class="v"><span class="n">${k.v}</span></div><div class="s">${esc(k.s || '')}</div></div>`).join('')}</div>`;
+    let n = 0;
+    const banks = S.banks.map(g => `<h2><span class="ci">${++n}</span>${esc(g.title)}<small>${g.items.length} مصارف</small></h2>
+      <div class="sgrid">${g.items.map(x => `<div class="sbk ${x.k}">${stLogo(x)}<div class="r"><b>مصرف ${esc(x.short)}</b><span class="qst ${x.k}">${esc(x.label)}</span></div>
+        <div class="r m"><span>آخر تسوية</span><b class="n">${x.date ? dmy(x.date) : '—'}</b></div>${x.days != null ? `<div class="r m"><span>منذ</span><b>${x.days} يوماً</b></div>` : ''}
+        <div class="pb ${x.prob ? 'bad' : ''}">المشاكل: ${esc(x.prob || 'لا توجد')}</div></div>`).join('')}</div>`).join('');
+    const pos = S.pos.length ? `<h2><span class="ci">${++n}</span><span class="posi">${POS_SVG}POS</span> نقاط البيع حسب الجهة<small>${S.allPos.length} نقاط</small></h2>
+      <div class="sents" style="grid-template-columns:repeat(${Math.min(3, S.pos.length)},1fr)">${S.pos.map(g => `<div class="sent"><div class="eh"><span class="posi">${POS_SVG}POS</span>${esc(g.entity)}<small>${g.items.length} ${g.items.length === 1 ? 'نقطة' : 'نقاط'}</small></div>
+        ${g.items.map(x => `<div class="sp">${stPosLogo(x)}<div class="i"><b>مصرف ${esc(x.short)}</b><span>آخر تسوية <span class="n">${x.date ? dmy(x.date) : '—'}</span></span>${x.prob ? `<span class="bad">⚠ ${esc(x.prob)}</span>` : ''}</div><div class="dy ${x.k}">${x.days != null ? `<b class="n">${x.days}</b><span>يوماً · ${esc(x.label)}</span>` : `<span>${esc(x.label)}</span>`}</div></div>`).join('')}</div>`).join('')}</div>` : '';
+    const legend = `<div class="qlegend"><b>دليل الحالة:</b><span class="qst ok">محدّثة</span><span>حتى ${S.FR} يوماً</span><span class="qst wa">تقترب</span><span>${S.FR + 1}–${S.STL} يوماً</span><span class="qst la">متأخرة</span><span>أكثر من ${S.STL} يوماً</span><span class="qst pr">قيد الإجراء</span><span>لم يُسجَّل تاريخ بعد</span></div>
+      <div class="ssrc">المصدر: ${esc((S.file || {}).name || '')}${S.file && S.file.modified ? ` · آخر تعديل ${esc(S.file.modified.replace('T', ' ').slice(0, 16))}` : ''}</div>`;
+    const showSig = meta.signatures ?? Sx.showSignatures, sigs = (Sx.signatures || []).filter(x => x.show !== false);
+    const sigHTML = showSig && sigs.length ? `<div class="endblock"><div class="sigs" style="grid-template-columns:repeat(${sigs.length},1fr)">${sigs.map(x => `<div class="sig"><b>${esc(x.role)}</b><em>${esc(x.name)}</em><span>${esc(x.title)}</span></div>`).join('')}</div></div>` : '';
+    return `<article class="doc pos st">${head}${sum}${banks}${pos}${legend}${sigHTML}</article>`;
   }
 
   /* ═════════ CSV ═════════ */
@@ -527,5 +605,5 @@ window.RR = (() => {
     return new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   }
 
-  return { build, toHTML, toCSV, toExcel, TYPES, SEC, SEC_T, SEC_X, DEFAULT_SETTINGS, dmy, fmt };
+  return { build, toHTML, toCSV, toExcel, TYPES, SEC, SEC_T, SEC_X, DEFAULT_SETTINGS, dmy, fmt, stModel, bankLogo, bankKey, POS_SVG };
 })();
