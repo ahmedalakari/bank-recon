@@ -37,8 +37,6 @@ button,input{font-family:inherit}
 .pw input{flex:1;border:0;outline:0;padding:11px 14px;font-size:15px;background:transparent}
 .pw button{border:0;background:transparent;color:var(--muted);padding:0 14px;cursor:pointer}
 .rem{display:flex;align-items:center;gap:8px;margin:12px 0 16px;font-size:13px;color:var(--muted)}
-.lk-hint{font-weight:500;color:var(--muted);font-size:11.5px}
-.lk-mode{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer;background:var(--blue);color:#fff;width:100%}
 .btn:disabled{opacity:.6;cursor:wait}
 .err{color:var(--neg);font-size:13px;text-align:center;min-height:22px;margin-top:10px}
@@ -300,10 +298,46 @@ h2.sec.plain{font-size:20px;color:var(--blue-deep);font-weight:900;margin-top:26
 .bcard .bf{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin:10px -16px 0;padding:9px 16px;font-size:13px;font-weight:800}
 .bcard .st{color:var(--blue)}.bcard.bad .st{color:var(--neg)}.bcard .go{color:var(--orange)}
 .bcard .bx{font-size:12px;color:var(--neg);background:var(--orange-tint);border-radius:8px;padding:4px 8px;margin:6px 0}
+.posb{margin-top:18px;border-radius:20px;background:linear-gradient(135deg,#08386F 0%,#0C4CA2 70%,#1459B8 100%);color:#fff;padding:20px 22px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;position:relative;overflow:hidden}
+.posb::after{content:"";position:absolute;left:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 70%)}
+.pb-k{display:inline-block;background:var(--orange);color:#fff;font-size:11.5px;font-weight:800;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:middle}
+.posb h2{margin:0;font-size:24px;font-weight:900;display:inline;vertical-align:middle}
+.posb p{margin:4px 0 12px;color:#CFE0F7;font-size:13.5px}
+.pb-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pb-b{display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:6px 6px 7px;text-decoration:none;color:#fff;font-size:13px;font-weight:800;text-align:center;min-width:0}
+.pb-b:hover{background:rgba(255,255,255,.18)}
+.pb-b .lg{height:38px;border-radius:8px;background:#fff;display:grid;place-items:center}.pb-b .lg img{max-width:88%;max-height:30px;object-fit:contain}
+.pb-b small{display:block;font-size:11px;font-weight:700;line-height:1.35;color:#E3ECF9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-b small i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:4px;vertical-align:middle}
+.pb-b small i.ok{background:#3BD07A}.pb-b small i.fr{background:#7FB2FF}.pb-b small i.wa{background:#FFC24A}.pb-b small i.la{background:#FF6B5E}
+.pb-meta{margin-top:10px;font-size:12px;color:#CFE0F7}.pb-meta b{color:#fff}
+.pb-lays{display:flex;gap:10px;position:relative;z-index:1}
+.pb-l{width:138px;background:#fff;border-radius:14px;color:var(--ink);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 26px -14px rgba(0,0,0,.45);transition:.15s}
+.pb-l:hover{transform:translateY(-3px)}
+.pb-l .th{height:86px;display:grid;place-items:center;background:var(--tint);text-decoration:none}
+.pb-l .nm{padding:7px 10px 2px;text-decoration:none;color:var(--blue-deep);font-weight:900;font-size:13px;line-height:1.3}
+.pb-l .ds{padding:0 10px 7px;font-size:11px;color:var(--muted);line-height:1.4}
+.pb-l .ac{display:flex;border-top:1px solid var(--line);margin-top:auto}
+.pb-l .ac a,.pb-l .ac button{flex:1;border:0;background:none;font:inherit;font-size:12px;font-weight:800;color:var(--blue);padding:6px 2px;cursor:pointer;text-align:center;text-decoration:none}
+.pb-l .ac>*+*{border-right:1px solid var(--line)}.pb-l .ac a:hover,.pb-l .ac button:hover{background:var(--tint)}
+.pb-cta{display:block;margin-top:10px;text-align:center;background:var(--orange);color:#fff;text-decoration:none;font-weight:900;border-radius:12px;padding:10px 16px;font-size:14.5px;box-shadow:0 8px 18px -10px rgba(241,92,34,.9)}
+.pb-cta:hover{background:#D94E18}
+.mini{background:#fff;border:1px solid #C9D3E3;border-radius:3px;box-shadow:0 2px 6px -3px rgba(8,56,111,.4);padding:4px;display:flex;flex-direction:column;gap:3px}
+.mini.land{width:92px;height:64px}.mini.port{width:50px;height:70px}
+.mini .h{height:5px;border-radius:1px;background:linear-gradient(to left,var(--blue) 0 72%,var(--orange) 72% 100%)}
+.mini .cols{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.mini .cols i{border:1px solid #DCE3EE;border-radius:2px;border-top:4px solid #B42318;background:repeating-linear-gradient(#fff 0 5px,#EEF2F7 5px 6px)}
+.mini .cols i:nth-child(3){border-top-color:#0B7A36}
+.mini .tb{flex:1;display:grid;grid-template-rows:repeat(6,1fr);gap:1px}
+.mini .tb i{background:#EEF2F7;border-radius:1px;display:flex;gap:1px;padding:1px}.mini .tb i:first-child{background:var(--blue)}
+.mini .tb i b{flex:1;border-radius:1px}.mini .tb i:not(:first-child) b:nth-child(2){background:#F6C9C4}.mini .tb i:not(:first-child) b:nth-child(3){background:#BFE3CB}
+.mini .bd{flex:1;display:grid;grid-template-rows:repeat(5,1fr);gap:2px}
+.mini .bd i{border:1px solid #DCE3EE;border-radius:2px;background:linear-gradient(to left,#F2F6FC 0 26%,#fff 26% 80%,#F2F6FC 80%);position:relative}
+.mini .bd i::after{content:"";position:absolute;right:28%;left:22%;top:0;height:2px;background:linear-gradient(to left,#B42318 0 25%,#0B7A36 25% 50%,#B42318 50% 75%,#0B7A36 75%)}
 .nav a[data-r="reports"]{background:var(--orange-tint);color:var(--neg)}
 .nav a[data-r="reports"].on{background:var(--orange);color:#fff;box-shadow:none}
-@media screen and (max-width:1200px){.bgrid{grid-template-columns:repeat(3,1fr)}.rtiles{grid-template-columns:repeat(2,1fr)}}
-@media screen and (max-width:860px){.hstat{grid-template-columns:repeat(3,1fr);gap:8px}.hs-hero{grid-column:1/-1}.hs-i{padding:10px 12px}.hs-i .v{font-size:21px}.hs-i .l{font-size:11.5px}.bgrid{grid-template-columns:1fr 1fr}.rh-head{flex-wrap:wrap}.rh-btn{margin-right:0;width:100%;text-align:center}.hs-hero .v{font-size:24px}}
+@media screen and (max-width:1200px){.bgrid{grid-template-columns:repeat(3,1fr)}.rtiles{grid-template-columns:repeat(2,1fr)}.posb{grid-template-columns:1fr}.pb-lays{flex-wrap:wrap}}
+@media screen and (max-width:860px){.pb-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.pb-lays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pb-l{width:auto}.pb-l .ds{display:none}.pb-l .ac a,.pb-l .ac button{font-size:11px;white-space:nowrap;padding:6px 0}.posb h2{font-size:21px}.hstat{grid-template-columns:repeat(3,1fr);gap:8px}.hs-hero{grid-column:1/-1}.hs-i{padding:10px 12px}.hs-i .v{font-size:21px}.hs-i .l{font-size:11.5px}.bgrid{grid-template-columns:1fr 1fr}.rh-head{flex-wrap:wrap}.rh-btn{margin-right:0;width:100%;text-align:center}.hs-hero .v{font-size:24px}}
 
 #printArea{display:none}
 @media screen and (max-width:860px){.rc,.set{grid-template-columns:1fr}.cat{position:static}.nav{order:3;width:100%;margin:0}.frow{grid-template-columns:90px 1fr 1fr 50px}}
@@ -322,14 +356,11 @@ h2.sec.plain{font-size:20px;color:var(--blue-deep);font-weight:900;margin-top:26
   <img src="assets/rakan.webp" alt="راكان">
   <h1>منظومة مذكرات التسوية المصرفية</h1>
   <p>الإدارة المالية · قسم الحسابات — للاستخدام الداخلي</p>
-  <div id="userRow"><label for="un">اسم المستخدم <span class="lk-hint">(حسابك في منظومة التقارير المالية)</span></label>
-  <div class="pw"><input id="un" type="text" autocomplete="username" dir="ltr" spellcheck="false" autocapitalize="off"></div><div style="height:12px"></div></div>
-  <label for="pw" id="pwLbl">الرقم السري</label>
-  <div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="eye" aria-label="إظهار">👁</button></div>
-  <label class="rem"><input type="checkbox" id="remember"> <span id="remLbl">تذكّر اسم المستخدم على هذا الجهاز</span></label>
+  <label for="pw">كلمة المرور</label>
+  <div class="pw"><input id="pw" type="password" autocomplete="current-password" required autofocus><button type="button" id="eye" aria-label="إظهار">👁</button></div>
+  <label class="rem"><input type="checkbox" id="remember"> تذكّرني على هذا الجهاز</label>
   <button class="btn" id="go" type="submit">دخول</button>
   <div class="err" id="err"></div>
-  <button type="button" class="lk-mode" id="lkMode">دخول بكلمة مرور المنظومة العامة</button>
   <div class="lock-foot">البيانات مشفّرة ولا تُفك إلا داخل متصفحك</div>
  </form>
 </section>
@@ -395,39 +426,12 @@ async function unlock(pass,remember){
  $('#lock').classList.add('hidden'); $('#appShell').classList.remove('hidden');
  renderSync(); route(); loadSettings();
 }
-/* ───── الدخول: بحساب منظومة التقارير المالية (اسم المستخدم ورقمه السري الحالي) أو بكلمة مرور المنظومة العامة ─────
-   خادم التقارير يتحقق من المستخدم وصلاحيته ثم يعطي مفتاح فك التشفير؛ يُحفظ في هذا اللسان فقط. */
-const FIN_API='https://script.google.com/macros/s/AKfycbxcxDp0XZvOk1MozD-A3jjh48WBuAWjd9Hm9HYt812vp4vntOSTHXg0mJjcU6rBiiG4Vg/exec';
-let LK_MODE='fin';
-function lkMode(m){ LK_MODE=m; const fin=m==='fin';
- $('#userRow').style.display=fin?'':'none'; $('#un').required=fin;
- $('#pwLbl').textContent=fin?'الرقم السري':'كلمة مرور المنظومة العامة';
- $('#remLbl').textContent=fin?'تذكّر اسم المستخدم على هذا الجهاز':'تذكّرني على هذا الجهاز';
- $('#lkMode').textContent=fin?'دخول بكلمة مرور المنظومة العامة':'دخول بحساب منظومة التقارير المالية';
- $('#err').textContent=''; (fin&&!$('#un').value?$('#un'):$('#pw')).focus(); }
-$('#lkMode').onclick=()=>lkMode(LK_MODE==='fin'?'site':'fin');
-try{ const u=localStorage.getItem('rr_user'); if(u){ $('#un').value=u; $('#remember').checked=true; } }catch(e){}
-async function finLogin(username,pin){
- const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),30000);
- try{ const r=await fetch(FIN_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({app:1,action:'recon_login',username,pin}),redirect:'follow',signal:ctl.signal});
-  const j=await r.json(); if(!j.ok) throw new Error(j.error||'تعذّر الدخول'); return j; }
- catch(e){ if(e.name==='AbortError') throw new Error('انتهت مهلة الاتصال بمنظومة التقارير — حاول مرة أخرى'); if(e instanceof TypeError) throw new Error('تعذّر الاتصال بمنظومة التقارير — تحقق من الإنترنت'); throw e; }
- finally{ clearTimeout(t); } }
 $('#lockForm').addEventListener('submit',async e=>{
- e.preventDefault(); const b=$('#go'); b.disabled=true; b.textContent=LK_MODE==='fin'?'جارٍ التحقق…':'جارٍ فك التشفير…'; $('#err').textContent='';
- try{
-  if(LK_MODE==='fin'){
-   const un=$('#un').value.trim(), r=await finLogin(un,$('#pw').value);
-   try{ if($('#remember').checked) localStorage.setItem('rr_user',un); else localStorage.removeItem('rr_user'); }catch(e){}
-   b.textContent='جارٍ فك التشفير…';
-   try{ await unlock(r.pw,false); }catch(err){ if(err&&err.name==='OperationError') throw new Error('كلمة مرور المنظومة المحفوظة في منظومة التقارير لا تطابق — يحدّثها المدير من الإعدادات'); throw err; }
-   toast('أهلاً '+(r.name||un));
-  } else await unlock($('#pw').value,$('#remember').checked);
- }
+ e.preventDefault(); const b=$('#go'); b.disabled=true; b.textContent='جارٍ فك التشفير…'; $('#err').textContent='';
+ try{await unlock($('#pw').value,$('#remember').checked)}
  catch(err){$('#err').textContent=(err&&err.name==='OperationError')?'كلمة المرور غير صحيحة':(err.message||'حدث خطأ')}
  finally{b.disabled=false;b.textContent='دخول'}
 });
-setTimeout(()=>{ if(!$('#lock').classList.contains('hidden')) ($('#un').value?$('#pw'):$('#un')).focus(); },0);
 $('#eye').onclick=()=>{const i=$('#pw');i.type=i.type==='password'?'text':'password'};
 $('#logout').onclick=()=>{store.clear();location.hash='';location.reload()};
 $('#refresh').onclick=()=>checkUpdate(true);
@@ -465,6 +469,22 @@ setInterval(()=>{if(D)renderSync()},60000);
 
 /* ───── الصفحة الرئيسية ───── */
 const okBank=b=>!b.sync_error||b.check;
+function posBanner(bs){
+ if(!bs.length) return '';
+ let P; try{ P=RR.build('pos',D,{days:SETTINGS.overdueDays,follow:SETTINGS.followDays,fresh:SETTINGS.freshDays,stale:SETTINGS.staleDays}).pos; }catch(e){ console.error(e); return ''; }
+ const ST={ok:'مُسوّى',fr:'ضمن المدة',wa:'متابعة',la:'متأخر'};
+ const L=[['board','لوحة المكتب','ورقة بالعرض للتعليق على الحائط','<div class="mini land"><div class="h"></div><div class="cols"><i></i><i></i><i></i><i></i><i></i></div></div>'],
+  ['formal','رسمي للإدارة','مصفوفة + ملاحظات + توقيعات','<div class="mini port"><div class="h"></div><div class="tb"><i><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b><b></b><b></b></i></div></div>'],
+  ['cards','بطاقات المصارف','شريط لكل مصرف بأعمار البنود','<div class="mini port"><div class="h"></div><div class="bd"><i></i><i></i><i></i><i></i><i></i></div></div>']];
+ return `<section class="posb"><div style="position:relative;z-index:1">
+   <span class="pb-k">للطباعة والعرض</span><h2>موقف المصارف</h2>
+   <p>حالة كل مصرف وقسم وتاريخ آخر تسوية — ورقة واحدة بهوية راكان جاهزة للطباعة والتعليق في المكتب</p>
+   <div class="pb-strip">${P.rows.map(r=>`<a class="pb-b" href="#${esc(r.b.bank.id)}"><span class="lg"><img src="${esc(r.b.bank.logo)}" alt=""></span><span>${esc(r.b.bank.short)}<small><i class="${r.ov}"></i>${ST[r.ov]} · <span class="num">${r.since??'—'}</span> يوماً</small></span></a>`).join('')}</div>
+   <div class="pb-meta">الأقسام المُسوّاة <b class="num">${P.K.okSec}</b> من <b class="num">${P.K.secs}</b> · بنود أقدم من ${P.OD} يوماً <b class="num">${P.K.late}</b> · أرصدة مطابقة <b class="num">${P.K.match}/${P.K.n}</b></div></div>
+  <div style="position:relative;z-index:1"><div class="pb-lays">${L.map(([k,n,d,th])=>`<div class="pb-l"><a class="th" href="#reports?t=pos&lay=${k}" title="معاينة ${n}">${th}</a><a class="nm" href="#reports?t=pos&lay=${k}">${n}</a><span class="ds">${d}</span>
+    <div class="ac"><a href="#reports?t=pos&lay=${k}">عرض</a><button onclick="issue({t:'pos',lay:'${k}'},'print',event)">🖨 طباعة</button></div></div>`).join('')}</div>
+   <a class="pb-cta" href="#reports?t=pos">فتح موقف المصارف ←</a></div></section>`;
+}
 function home(){
  const bs=D.banks.filter(b=>b.check);
  const totBank=bs.reduce((a,b)=>a+b.check.bank,0);
@@ -480,6 +500,7 @@ function home(){
   <div class="hs-i"><span class="v"><span class="num">${items}</span></span><span class="l">بنداً معلّقاً</span></div>
   <div class="hs-i"><a class="v warn" href="#reports?t=overdue"><span class="num">${old}</span></a><span class="l">أقدم من ${SETTINGS.overdueDays||90} يوماً</span></div>
  </section>
+ ${posBanner(bs)}
 
  <section class="rhub">
   <div class="rh-head"><div><span class="rh-k">جديد</span><h2>مركز التقارير</h2><p>تقارير جاهزة للطباعة وPDF وExcel بهوية راكان — مرقّمة ومسجّلة تلقائياً</p></div>
@@ -654,7 +675,7 @@ async function loadSettings(){
 /* ═════════ إصدار التقارير (طباعة / PDF / Excel / CSV) ═════════ */
 const nowStr=()=>{const d=new Date();return d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
 const syncStr=()=>{const d=new Date(D.synced_at);return d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
-function buildModel(spec){ return RR.build(spec.t,D,{banks:spec.b?String(spec.b).split(',').filter(Boolean):null,bank:spec.bank,section:spec.k,days:spec.days||SETTINGS.overdueDays,items:spec.items,filterNote:spec.filterNote}); }
+function buildModel(spec){ return RR.build(spec.t,D,{banks:spec.b?String(spec.b).split(',').filter(Boolean):null,bank:spec.bank,section:spec.k,days:spec.days||SETTINGS.overdueDays,items:spec.items,filterNote:spec.filterNote,layout:spec.lay,follow:SETTINGS.followDays,fresh:SETTINGS.freshDays,stale:SETTINGS.staleDays}); }
 async function reserveNumber(M,format){
  const tmp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return {number:`${SETTINGS.prefix} / ${d.getFullYear()} / م${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`,temp:true}};
  if(!API_URL||!API_STATE.ok) return tmp();
@@ -717,23 +738,25 @@ function secMenu(bid,sk){
 let RSPEC=null;
 function reportsView(q){
  const ids=D.banks.filter(b=>b.check).map(b=>b.bank.id);
- const t=RR.TYPES[q.get('t')]?q.get('t'):'cs';
- RSPEC={t,b:q.get('b')||ids.join(','),bank:q.get('bank')||ids[0],k:q.get('k')||'bank_credits',days:Number(q.get('days')||SETTINGS.overdueDays||90),
+ const t=RR.TYPES[q.get('t')]?q.get('t'):'pos';
+ RSPEC={t,b:q.get('b')||ids.join(','),bank:q.get('bank')||ids[0],k:q.get('k')||'bank_credits',days:Number(q.get('days')||SETTINGS.overdueDays||90),lay:['board','formal','cards'].includes(q.get('lay'))?q.get('lay'):'board',
   memo:q.has('memo')?q.get('memo')==='1':undefined,sig:q.has('sig')?q.get('sig')==='1':undefined};
  const groups={}; Object.entries(RR.TYPES).forEach(([k,v])=>(groups[v.g]=groups[v.g]||[]).push([k,v]));
- const icons={cs:'▤',cd:'☰',ss:'±',sd:'≡',bsum:'🏦',bdet:'📄',overdue:'⏱'};
+ const icons={pos:'◧',cs:'▤',cd:'☰',ss:'±',sd:'≡',bsum:'🏦',bdet:'📄',overdue:'⏱'};
  const cat=Object.entries(groups).map(([g,arr])=>`<h4>${g}</h4>`+arr.map(([k,v])=>`<a class="ri ${k===t?'on':''}" href="#reports?${rq({...RSPEC,t:k})}"><span class="ic">${icons[k]}</span><div><b>${v.t}</b><span>${v.d}</span></div></a>`).join('')).join('');
  const sel=new Set(String(RSPEC.b).split(','));
- const multiBank=['cs','cd','ss','sd','overdue'].includes(t), oneBank=['bsum','bdet'].includes(t);
+ const multiBank=['pos','cs','cd','ss','sd','overdue'].includes(t), oneBank=['bsum','bdet'].includes(t);
  const f=[];
  if(multiBank) f.push(`<div class="fg"><label>المصارف</label>${D.banks.filter(b=>b.check).map(b=>`<span class="bchip ${sel.has(b.bank.id)?'on':''}" onclick="rToggleBank('${b.bank.id}')"><img src="${esc(b.bank.logo)}" alt="">${esc(b.bank.short)}</span>`).join('')}</div>`);
  if(oneBank) f.push(`<div class="fg"><label>المصرف</label><select class="fsel" onchange="rSet('bank',this.value)">${D.banks.filter(b=>b.check).map(b=>`<option value="${b.bank.id}" ${b.bank.id===RSPEC.bank?'selected':''}>${esc(b.bank.name)}</option>`).join('')}</select></div>`);
  if(t==='ss'||t==='sd') f.push(`<div class="fg"><label>القسم</label><select class="fsel" onchange="rSet('k',this.value)">${RR.SEC.map(k=>`<option value="${k}" ${k===RSPEC.k?'selected':''}>${(k==='bank_credits'||k==='book_credits')?'+':'−'} ${RR.SEC_T[k]}</option>`).join('')}</select></div>`);
  if(t==='ss'||t==='sd'||t==='bsum'||t==='bdet') { const pair={ss:'sd',sd:'ss',bsum:'bdet',bdet:'bsum'}; const isSum=t==='ss'||t==='bsum'; f.push(`<div class="fg"><label>النوع</label><span class="seg"><button class="${isSum?'on':''}" onclick="rSet('t','${isSum?t:pair[t]}')">ملخص</button><button class="${!isSum?'on':''}" onclick="rSet('t','${isSum?pair[t]:t}')">تفصيلي</button></span></div>`); }
  if(t==='cs'||t==='cd') f.push(`<div class="fg"><label>النوع</label><span class="seg"><button class="${t==='cs'?'on':''}" onclick="rSet('t','cs')">ملخص</button><button class="${t==='cd'?'on':''}" onclick="rSet('t','cd')">تفصيلي</button></span></div>`);
+ if(t==='pos') f.push(`<div class="fg"><label>النموذج</label><span class="seg">${[['board','لوحة المكتب'],['formal','رسمي'],['cards','بطاقات']].map(([k,n])=>`<button class="${RSPEC.lay===k?'on':''}" onclick="rSet('lay','${k}')">${n}</button>`).join('')}</span></div>`);
  if(t==='overdue') f.push(`<div class="fg"><label>أقدم من</label><select class="fsel" onchange="rSet('days',this.value)">${[30,60,90,180,365].map(d=>`<option value="${d}" ${d===RSPEC.days?'selected':''}>${d} يوماً</option>`).join('')}</select></div>`);
  const memoOn=RSPEC.memo??SETTINGS.memo.show, sigOn=RSPEC.sig??SETTINGS.showSignatures;
- f.push(`<label class="tog"><input type="checkbox" ${memoOn?'checked':''} onchange="rSet('memo',this.checked?'1':'0')">كتلة «إلى / من / الموضوع»</label><label class="tog"><input type="checkbox" ${sigOn?'checked':''} onchange="rSet('sig',this.checked?'1':'0')">التوقيعات</label>`);
+ if(t!=='pos') f.push(`<label class="tog"><input type="checkbox" ${memoOn?'checked':''} onchange="rSet('memo',this.checked?'1':'0')">كتلة «إلى / من / الموضوع»</label>`);
+ if(t!=='pos'||RSPEC.lay==='formal') f.push(`<label class="tog"><input type="checkbox" ${sigOn?'checked':''} onchange="rSet('sig',this.checked?'1':'0')">التوقيعات</label>`);
  const sp=specStr(RSPEC);
  return `<nav class="crumbs"><a href="#">الرئيسية</a> ‹ مركز التقارير</nav>
  <div class="rc"><aside class="cat">${cat}</aside>
@@ -746,7 +769,7 @@ function reportsView(q){
    </div>
    <div class="paper" id="paper"></div></div></div>`;
 }
-function rq(o){ const p=new URLSearchParams(); p.set('t',o.t); if(o.b) p.set('b',o.b); if(o.bank) p.set('bank',o.bank); if(o.k) p.set('k',o.k); if(o.days) p.set('days',o.days); if(o.memo!==undefined) p.set('memo',o.memo?'1':'0'); if(o.sig!==undefined) p.set('sig',o.sig?'1':'0'); return p.toString(); }
+function rq(o){ const p=new URLSearchParams(); p.set('t',o.t); if(o.t==='pos'&&o.lay) p.set('lay',o.lay); if(o.b) p.set('b',o.b); if(o.bank) p.set('bank',o.bank); if(o.k) p.set('k',o.k); if(o.days) p.set('days',o.days); if(o.memo!==undefined) p.set('memo',o.memo?'1':'0'); if(o.sig!==undefined) p.set('sig',o.sig?'1':'0'); return p.toString(); }
 function rSet(k,v){ const o={...RSPEC}; if(k==='memo'||k==='sig') o[k]=v==='1'; else o[k]=v; history.replaceState(null,'','#reports?'+rq(o)); route(true); }
 function rToggleBank(id){ const s=new Set(String(RSPEC.b).split(',').filter(Boolean)); s.has(id)?s.delete(id):s.add(id); if(!s.size){toast('اختر مصرفاً واحداً على الأقل');return;} rSet('b',[...s].join(',')); }
 function afterReports(){
@@ -756,7 +779,7 @@ function afterReports(){
  const doc=paper.querySelector('.doc'); const w=paper.clientWidth-44, dw=doc.offsetWidth; const sc=Math.min(1,w/dw);
  doc.style.zoom=sc;
  const its=M.sheets.reduce((a,s)=>a+s.blocks.filter(b=>b.t==='table'&&b.cls==='items').reduce((x,b)=>x+b.rows.length,0),0);
- $('#rmeta').textContent=`${M.banksLabel}${its?' · '+its+' بنداً':''} · المعاينة بنفس شكل الطباعة`;
+ $('#rmeta').textContent=M.pos?`${M.banksLabel} · ${M.pos.lay==='board'?'A4 بالعرض':'A4 بالطول'} · المعاينة بنفس شكل الطباعة`:`${M.banksLabel}${its?' · '+its+' بنداً':''} · المعاينة بنفس شكل الطباعة`;
 }
 
 /* ═════════ صفحة الإعدادات ═════════ */
@@ -778,6 +801,10 @@ function settingsView(){
    <h3 style="margin-top:18px">ترقيم التقارير</h3><div class="sub">الشكل: البادئة / السنة / التسلسل — مثل ${esc(S.prefix)} / ${new Date().getFullYear()} / 001</div>
    <div class="f2"><span>البادئة</span><input class="inp" id="setPrefix" value="${esc(S.prefix)}" style="max-width:140px"></div>
    <div class="f2"><span>أيام «المتأخرة»</span><input class="inp" id="setDays" type="number" min="1" value="${esc(S.overdueDays)}" style="max-width:140px"></div>
+   <h3 style="margin-top:18px">تقرير «موقف المصارف»</h3><div class="sub">حدود الحالات: «ضمن المدة» حتى أيام المتابعة، «متابعة» حتى أيام المتأخرة، ثم «متأخر»</div>
+   <div class="f2"><span>أيام المتابعة</span><input class="inp" id="setFollow" type="number" min="1" value="${esc(S.followDays)}" style="max-width:140px"></div>
+   <div class="f2"><span>التسوية محدّثة حتى</span><input class="inp" id="setFresh" type="number" min="1" value="${esc(S.freshDays)}" style="max-width:140px"></div>
+   <div class="f2"><span>التسوية متأخرة بعد</span><input class="inp" id="setStale" type="number" min="2" value="${esc(S.staleDays)}" style="max-width:140px"></div>
   </div>
  </div>
  <div style="display:flex;gap:10px;margin:14px 0"><button class="icon-btn pri" style="height:40px;padding:0 22px" onclick="saveSettings()">💾 حفظ الإعدادات</button><button class="icon-btn" onclick="resetSettings()">استعادة الافتراضي</button></div>
@@ -787,7 +814,8 @@ function collectSettings(){
  const S=JSON.parse(JSON.stringify(SETTINGS));
  document.querySelectorAll('[data-s]').forEach(el=>{ const i=+el.dataset.i,k=el.dataset.s; S.signatures[i][k]=el.type==='checkbox'?el.checked:el.value.trim(); });
  S.showSignatures=$('#setShowSig').checked; S.memo={show:$('#setShowMemo').checked,from:$('#setFrom').value.trim(),to:$('#setTo').value.trim()};
- S.prefix=$('#setPrefix').value.trim()||'ت.م'; S.overdueDays=Math.max(1,+$('#setDays').value||90);
+ S.prefix=$('#setPrefix').value.trim()||'ت.م'; S.overdueDays=Math.max(2,+$('#setDays').value||90);
+ S.followDays=Math.min(S.overdueDays-1,Math.max(1,+$('#setFollow').value||30)); S.freshDays=Math.max(1,+$('#setFresh').value||15); S.staleDays=Math.max(S.freshDays+1,+$('#setStale').value||30);
  return S;
 }
 function sigAdd(){ SETTINGS=collectSettings(); SETTINGS.signatures.push({role:'راجعه',name:'',title:'',show:true}); route(true); }
@@ -822,30 +850,6 @@ function route(keep){
  keep?scrollTo(0,y):scrollTo(0,0);
 }
 addEventListener('hashchange',()=>route());
-
-/* ───── دخول موحّد من منظومة التقارير المالية (راكان) ─────
-   زر «التسويات المصرفية» في منظومة التقارير يفتح هذه الصفحة بـ ?sso=1. تطلب الصفحة كلمة المرور من نافذة التقارير
-   (postMessage مقيّد بأصل منظومة التقارير فقط)، فتعطيها التقارير من خادمها لمن هو مسموح له، ثم تُفتح الصفحة دون كتابة كلمة المرور.
-   تُحفظ في sessionStorage فقط (تُنسى بإغلاق اللسان). الدخول اليدوي بكلمة المرور يبقى كما هو. */
-(function(){
- const FIN_ORIGIN='https://olympy-nd.github.io';
- const qs=new URLSearchParams(location.search);
- if(qs.get('sso')!=='1'||!window.opener) return;
- let done=false;
- const clean=()=>{ qs.delete('sso'); const s=qs.toString(); history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash); };
- addEventListener('message',async e=>{
-  if(e.origin!==FIN_ORIGIN||done) return;
-  const d=e.data||{};
-  if(d.type==='rakan-recon-sso'&&d.pw){
-   done=true; $('#go').disabled=true; $('#go').textContent='دخول عبر منظومة التقارير…'; $('#err').textContent='';
-   try{ await unlock(d.pw,false); clean(); toast('دخلت عبر منظومة التقارير المالية'+(d.user?' — '+d.user:'')); }
-   catch(err){ $('#err').textContent=err&&err.name==='OperationError'?'كلمة المرور المحفوظة في منظومة التقارير لا تطابق — حدّثها المدير من الإعدادات، أو أدخل كلمة المرور':(err.message||'تعذّر الدخول الموحّد'); }
-   finally{ $('#go').disabled=false; $('#go').textContent='دخول'; }
-  } else if(d.type==='rakan-recon-sso-err'){ done=true; $('#err').textContent=d.error||'تعذّر الدخول الموحّد — أدخل كلمة المرور'; clean(); }
- });
- const ask=()=>{ if(done) return; try{ window.opener.postMessage({type:'rakan-recon-sso-req'},FIN_ORIGIN); }catch(e){} };
- ask(); setTimeout(ask,1200); setTimeout(ask,3500);
-})();
 
 /* ───── دخول تلقائي إن كانت كلمة المرور محفوظة ───── */
 (async()=>{const p=store.get(); if(!p) return; $('#go').disabled=true; $('#go').textContent='جارٍ فك التشفير…';

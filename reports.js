@@ -10,6 +10,7 @@ window.RR = (() => {
   const SIGN = k => (k === 'bank_credits' || k === 'book_credits') ? '+' : '−';
   const AGE = [['حتى 30 يوماً', 0, 30], ['31–90 يوماً', 31, 90], ['91–180 يوماً', 91, 180], ['181–365 يوماً', 181, 365], ['أكثر من سنة', 366, 1e9]];
   const TYPES = {
+    pos: { t: 'موقف المصارف', g: 'لوحة الموقف', d: 'حالة كل مصرف وقسم — للطباعة والعرض في المكتب' },
     cs: { t: 'الملخص التجميعي', g: 'تجميعية', d: 'موقف كل مصرف + الأقسام + الأعمار' },
     cd: { t: 'التفصيلي التجميعي', g: 'تجميعية', d: 'كل البنود لكل المصارف' },
     ss: { t: 'ملخص قسم', g: 'حسب القسم', d: 'توزيع القسم على المصارف + أكبر البنود' },
@@ -29,6 +30,9 @@ window.RR = (() => {
     ],
     memo: { show: true, from: 'أحمد العكاري — رئيس قسم التسوية المصرفية', to: 'الأستاذ علي عقيلة — المدير المالي' },
     overdueDays: 90,
+    followDays: 30,
+    freshDays: 15,
+    staleDays: 30,
   };
 
   /* ───────── أدوات ───────── */
@@ -177,6 +181,58 @@ window.RR = (() => {
       Object.assign(M, { kicker: `قسم من مذكرة تسوية ${b.bank.short}`, title: SEC_T[k], sub: `${b.bank.name} — ${SEC_X[k]}${o.filterNote ? ' · ' + o.filterNote : ''}`, subject: `بنود «${SEC_T[k]}» — ${b.bank.name}`, file: `${b.bank.short}_${SEC_T[k]}` });
       one(SEC_T[k], [{ t: 'band', b }, itemsTable(its, 'الإجمالي')]);
     }
+
+    if (type === 'pos') {
+      const OD = days, FU = Math.max(1, Math.min(Number(o.follow || 30), OD - 1)), FR = Number(o.fresh || 15), STL = Math.max(FR + 1, Number(o.stale || 30));
+      const lay = ['board', 'formal', 'cards'].includes(o.layout) ? o.layout : 'board';
+      const td = o.today ? new Date(o.today + 'T00:00:00') : new Date(); td.setHours(0, 0, 0, 0);
+      const RANK = { ok: 0, fr: 1, wa: 2, la: 3 };
+      const stat = s0 => {
+        const ages = s0.items.map(i => i.age).filter(a => a != null), mx = ages.length ? Math.max(...ages) : 0;
+        return { k: s0.count === 0 ? 'ok' : mx > OD ? 'la' : mx > FU ? 'wa' : 'fr', mx, count: s0.count, total: s0.total,
+          b1: ages.filter(a => a <= FU).length, b2: ages.filter(a => a > FU && a <= OD).length, b3: ages.filter(a => a > OD).length,
+          lateAmt: s0.items.filter(i => i.age > OD).reduce((a, i) => a + i.amount, 0) };
+      };
+      const rows = bs.map(b => {
+        const S = {}; SEC.forEach(kk => S[kk] = stat(sec(b, kk)));
+        const ov = SEC.map(kk => S[kk].k).sort((a, c) => RANK[c] - RANK[a])[0];
+        const since = b.period[1] ? Math.max(0, Math.round((td - new Date(b.period[1] + 'T00:00:00')) / 864e5)) : null;
+        const fk = since == null ? 'la' : since <= FR ? 'ok' : since <= STL ? 'wa' : 'la';
+        return { b, S, ov, since, fk, match: Math.abs(b.check.book - b.check.bank) < 0.0005 };
+      });
+      const allS = rows.flatMap(r => SEC.map(kk => r.S[kk]));
+      const K = { n: rows.length, match: rows.filter(r => r.match).length, okSec: allS.filter(x => x.k === 'ok').length, secs: allS.length,
+        pend: sum(allS, x => x.count), pendAmt: sum(allS, x => x.total), late: sum(allS, x => x.b3), lateAmt: sum(allS, x => x.lateAmt),
+        oldest: rows.map(r => r.b.period[1]).filter(Boolean).sort()[0] };
+      const p2 = n => String(n).padStart(2, '0');
+      M.pos = { lay, rows, K, OD, FU, FR, STL, today: `${p2(td.getDate())}/${p2(td.getMonth() + 1)}/${td.getFullYear()}` };
+      const LN = { board: 'لوحة_المكتب', formal: 'رسمي', cards: 'بطاقات' };
+      Object.assign(M, { kicker: { board: 'لوحة موقف المصارف — للعرض في المكتب', formal: 'تقرير موقف — للعرض والمتابعة', cards: 'بطاقة موقف المصارف' }[lay],
+        title: lay === 'formal' ? 'موقف التسوية المصرفية لكل مصرف' : 'موقف التسوية المصرفية', file: `موقف_المصارف_${LN[lay]}` });
+      // ملاحظات الموقف (تُستخدم في النموذج الرسمي وفي Excel)
+      const notes = [];
+      const w = rows.map(r => ({ r, kk: SEC.reduce((a, kk) => r.S[kk].mx > r.S[a].mx ? kk : a, SEC[0]) })).sort((a, c) => c.r.S[c.kk].mx - a.r.S[a.kk].mx)[0];
+      if (w && w.r.S[w.kk].count) notes.push({ h: 'أقدم بند معلّق', t: `${w.r.b.bank.short} — قسم «${SEC_T[w.kk]}» منذ ${w.r.S[w.kk].mx} يوماً.` });
+      const bg = rows.map(r => ({ r, kk: SEC.reduce((a, kk) => r.S[kk].lateAmt > r.S[a].lateAmt ? kk : a, SEC[0]) })).sort((a, c) => c.r.S[c.kk].lateAmt - a.r.S[a.kk].lateAmt)[0];
+      if (bg && bg.r.S[bg.kk].lateAmt) notes.push({ h: 'أكبر قيمة متأخرة', t: `${bg.r.b.bank.short} — قسم «${SEC_T[bg.kk]}»`, v: bg.r.S[bg.kk].lateAmt, t2: ` في بنود أقدم من ${OD} يوماً.` });
+      const stale = rows.filter(r => r.fk !== 'ok');
+      notes.push(stale.length ? { h: 'تسويات تحتاج تحديثاً', t: stale.map(r => `${r.b.bank.short} (آخر تسوية منذ ${r.since} يوماً)`).join('، ') + '.' } : { h: 'تاريخ التسويات', t: `كل المصارف مسوّاة خلال آخر ${FR} يوماً.` });
+      notes.push({ h: 'المطابقة', t: K.match === K.n ? 'أرصدة الدفاتر مطابقة لكشوف المصارف في كل المصارف.' : `${K.n - K.match} من ${K.n} مصارف فيها فرق مطابقة: ${rows.filter(r => !r.match).map(r => r.b.bank.short).join('، ')}.` });
+      M.pos.notes = notes;
+      // نسخة جدولية لـ Excel و CSV
+      const STT = { ok: 'مُسوّى', fr: 'ضمن المدة', wa: 'متابعة', la: 'متأخر' };
+      M.kpis = [{ l: 'المصارف المتابَعة', v: K.n, t: 'int', s: `${K.match} منها مطابقة` }, { l: 'الأقسام المُسوّاة', v: `${K.okSec} من ${K.secs}`, t: 'text' },
+        { l: 'البنود المعلّقة', v: K.pend, t: 'int' }, { l: `بنود أقدم من ${OD} يوماً`, v: K.late, t: 'int', s: `بقيمة ${fmt(K.lateAmt, 2)} د.ل` }];
+      one('موقف المصارف', [H2('موقف كل مصرف'),
+        TBL([C('المصرف', 'name', 'bank', { xw: 14 }), C('رقم الحساب', 'acct', 'text', { xw: 18 }), C('آخر تسوية', 'end', 'date', { center: true, xw: 12 }), C('المذكرة', 'memo', 'int', { center: true, xw: 9 }), C('منذ (يوم)', 'since', 'int', { center: true, xw: 9 }), C('المطابقة', 'match', 'text', { center: true, xw: 10 }),
+          ...SEC.flatMap(kk => [C(`${SIGN(kk)} ${SEC_T[kk]} — الحالة`, kk + '_s', 'text', { center: true, xw: 13 }), C(`${SIGN(kk)} ${SEC_T[kk]} — القيمة`, kk + '_v', 'money0c', { xw: 15 })]), C('الحالة العامة', 'ov', 'text', { center: true, xw: 12 })],
+          rows.map(r => { const x = { name: r.b.bank.short, acct: r.b.bank.account, end: r.b.period[1], memo: r.b.memo_no, since: r.since, match: r.match ? 'مطابقة' : 'فرق', ov: STT[r.ov] };
+            SEC.forEach(kk => { x[kk + '_s'] = STT[r.S[kk].k]; x[kk + '_v'] = { v: r.S[kk].total, n: r.S[kk].count }; }); return x; })),
+        H2('أعمار البنود المعلّقة'),
+        agingTable({ first: 'المصرف', rows: rows.map(r => { const bk = bucket(itemsOf(r.b)), x = { name: r.b.bank.short }; bk.forEach((q, i) => x['a' + i] = { v: q.v, n: q.n }); return x; }) }),
+        { t: 'note', text: notes.map(n => `${n.h}: ${n.t}${n.v != null ? ' ' + fmt(n.v, 2) + ' د.ل' + (n.t2 || '') : ''}`).join(' — ') },
+        { t: 'empty', text: `دليل الحالة: مُسوّى = لا بنود معلّقة · ضمن المدة = كل البنود حتى ${FU} يوماً · متابعة = أقدم بند ${FU + 1}–${OD} يوماً · متأخر = يوجد بند أقدم من ${OD} يوماً` }]);
+    }
     M.typeLabel = (TYPES[type] || { t: 'قسم من مذكرة' }).t;
     return M;
   }
@@ -243,6 +299,7 @@ window.RR = (() => {
   }
   function toHTML(M, S, meta) {
     S = { ...DEFAULT_SETTINGS, ...(S || {}) };
+    if (M.type === 'pos') return posHTML(M, S, meta);
     const showSig = meta.signatures ?? S.showSignatures;
     const showMemo = (meta.memo ?? (S.memo && S.memo.show)) && M.subject;
     const sigs = (S.signatures || []).filter(s => s.show !== false);
@@ -261,6 +318,71 @@ window.RR = (() => {
         <div>آخر مزامنة للبيانات: <b class="n">${esc(meta.synced)}</b></div><span class="conf">سري — للاستخدام الداخلي</span></div></header>
       <div class="tb"><div class="kick">${esc(M.kicker)}</div><h1>${esc(M.title)}</h1>${M.sub ? `<p class="sub">${esc(M.sub)}</p>` : ''}${per}</div>
       ${memo}${kp}${body}</article>`;
+  }
+
+
+  /* ═════════ تقرير «موقف المصارف» — ثلاثة نماذج ═════════ */
+  const PIC = {
+    ok: '<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="6" fill="currentColor"/><path d="M3.3 6.2l1.8 1.8 3.6-3.8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    fr: '<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="6" fill="currentColor"/><path d="M6 3v3.2l2 1.3" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>',
+    wa: '<svg viewBox="0 0 12 12"><path d="M6 .6l5.6 10.2H.4z" fill="currentColor"/><path d="M6 4.3v3" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="9" r=".85" fill="#fff"/></svg>',
+    la: '<svg viewBox="0 0 12 12"><path d="M3.5 0h5L12 3.5v5L8.5 12h-5L0 8.5v-5z" fill="currentColor"/><path d="M6 3v3.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="6" cy="8.8" r=".9" fill="#fff"/></svg>' };
+  const PST = { ok: 'مُسوّى', fr: 'ضمن المدة', wa: 'متابعة', la: 'متأخر' };
+  const chip = (k, t) => `<span class="qst ${k}">${PIC[k]}${esc(t || PST[k])}</span>`;
+  const m2 = v => `<span class="n">${fmt(v, 2)}</span><span class="c">د.ل</span>`;
+  const dd = n => n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n <= 10 ? `${n} أيام` : `${n} يوماً`;
+  const nn = n => n === 1 ? 'بند واحد' : n === 2 ? 'بندان' : n <= 10 ? `${n} بنود` : `${n} بنداً`;
+  function posHTML(M, S, meta) {
+    const P = M.pos, K = P.K, lay = P.lay;
+    const head = `<div class="topbar"></div><header class="qhd"><div class="qlg"><img src="assets/rakan.webp" alt="راكان"></div>
+      <div class="tt"><div class="kick">${esc(M.kicker)}</div><h1>${esc(M.title)}</h1><span class="asof">الموقف حتى <b class="n">${P.today}</b></span></div>
+      <div class="meta"><div>رقم التقرير: <b class="n">${esc(meta.number || '—')}</b>${meta.temp ? ' <span class="tmp">(مؤقت)</span>' : ''}</div><div>تاريخ الإصدار: <b class="n">${esc(meta.issued)}</b></div><div>آخر مزامنة: <b class="n">${esc(meta.synced)}</b></div><span class="conf">سري — للاستخدام الداخلي</span></div></header>`;
+    const sumBox = (cells) => `<div class="qsum" style="grid-template-columns:1.15fr ${cells.slice(1).map(() => '1fr').join(' ')}">${cells.map((c, i) => `<div class="${i === 0 ? 'hero' : c.warn ? 'warn' : ''}"><div class="l">${c.l}</div><div class="v">${c.v}</div><div class="s">${c.s}</div></div>`).join('')}</div>`;
+    const cells = [{ l: 'المصارف المتابَعة', v: `<span class="n">${K.n}</span>`, s: `${K.match} من ${K.n} أرصدتها مطابقة` },
+      { l: 'الأقسام المُسوّاة', v: `<span class="n">${K.okSec}</span> <small>من ${K.secs}</small>`, s: 'قسم بلا بنود معلّقة' },
+      lay === 'formal' && K.oldest ? { l: 'أقدم تاريخ تسوية', v: `<span class="n sm">${dmy(K.oldest)}</span>`, s: esc(P.rows.find(r => r.b.period[1] === K.oldest).b.bank.short) }
+        : { l: 'إجمالي البنود المعلّقة', v: `<span class="n">${K.pend}</span>`, s: 'في كل المصارف والأقسام' },
+      { l: `بنود أقدم من ${P.OD} يوماً`, v: `<span class="n">${K.late}</span>`, s: K.late ? `بقيمة ${m2(K.lateAmt)}` : 'لا توجد', warn: K.late > 0 }];
+    const legend = `<div class="qlegend"><b>دليل الحالة:</b>${chip('ok')}<span>لا بنود معلّقة</span>${chip('fr')}<span>كل البنود حتى ${P.FU} يوماً</span>${chip('wa')}<span>أقدم بند ${P.FU + 1}–${P.OD} يوماً</span>${chip('la')}<span>يوجد بند أقدم من ${P.OD} يوماً</span></div>`;
+    const ft = r => ({ ok: 'محدّثة', wa: 'تقترب من الاستحقاق', la: 'متأخرة' }[r.fk]);
+    const showSig = meta.signatures ?? S.showSignatures, sigs = (S.signatures || []).filter(x => x.show !== false);
+    const sigHTML = showSig && sigs.length ? `<div class="sigs" style="grid-template-columns:repeat(${sigs.length},1fr)">${sigs.map(x => `<div class="sig"><b>${esc(x.role)}</b><em>${esc(x.name)}</em><span>${esc(x.title)}</span></div>`).join('')}</div>` : '';
+    let body = '';
+
+    if (lay === 'board') {
+      body = sumBox(cells) + `<div class="qcols" style="grid-template-columns:repeat(${P.rows.length},1fr)">${P.rows.map(r => `<div class="qcol">
+        <div class="qch"><img src="${esc(r.b.bank.logo)}" alt=""><b>${esc(r.b.bank.short)}</b><span>حساب <span class="n">${esc(r.b.bank.account)}</span></span></div>
+        <div class="qov ${r.ov}">الحالة العامة: ${PST[r.ov]}</div>
+        <div class="qld"><div class="l">تاريخ آخر تسوية</div><div class="d n">${dmy(r.b.period[1])}</div><div class="m">مذكرة رقم <b>${r.b.memo_no}</b> · <span class="qm ${r.match ? '' : 'bad'}">${r.match ? '✓ الرصيد مطابق' : '✕ يوجد فرق'}</span></div>${r.since != null ? `<span class="ag ${r.fk}">منذ ${dd(r.since)} · ${ft(r)}</span>` : ''}</div>
+        <div class="qsecs">${SEC.map(kk => { const x = r.S[kk]; return `<div class="qsec ${x.k}"><div class="t"><i>${SIGN(kk)}</i> ${SEC_T[kk]}</div>
+          <div class="r">${chip(x.k)}<span class="q">${x.count ? nn(x.count) : ''}</span></div>
+          ${x.count ? `<div class="a">${m2(x.total)}</div><div class="o">أقدم بند: ${dd(x.mx)}${x.b3 ? ` · ${x.b3} منها فوق ${P.OD} يوماً` : ''}</div>` : '<div class="a none">لا توجد بنود معلّقة</div>'}</div>`; }).join('')}</div></div>`).join('')}</div>` + legend;
+    }
+
+    if (lay === 'formal') {
+      body = sumBox(cells) + `<h2><span class="ci">1</span>مصفوفة الموقف</h2>
+        <table class="qtbl"><thead><tr><th>المصرف</th><th>آخر تسوية</th>${SEC.map(kk => `<th>${SIGN(kk)} ${SEC_T[kk]}</th>`).join('')}<th>الحالة العامة</th></tr></thead><tbody>
+        ${P.rows.map(r => `<tr><td class="bk"><img src="${esc(r.b.bank.logo)}" alt=""><b>${esc(r.b.bank.short)}</b><span class="n">${esc(r.b.bank.account)}</span></td>
+          <td><div class="d n">${dmy(r.b.period[1])}</div><div class="m">مذكرة ${r.b.memo_no}${r.since != null ? ` · منذ ${dd(r.since)}` : ''}</div><div class="mt">${r.match ? chip('ok', 'مطابقة') : chip('la', 'فرق')}</div></td>
+          ${SEC.map(kk => { const x = r.S[kk]; return `<td>${chip(x.k)}${x.count ? `<div class="q">${nn(x.count)} · أقدمها ${dd(x.mx)}</div><div class="a">${m2(x.total)}</div>` : '<div class="q">—</div>'}</td>`; }).join('')}
+          <td class="ov">${chip(r.ov)}</td></tr>`).join('')}</tbody></table>${legend}
+        <h2><span class="ci">2</span>أبرز ما يستدعي المتابعة</h2>
+        <ul class="qnotes">${P.notes.map(n => `<li><b>${esc(n.h)}:</b> ${esc(n.t)}${n.v != null ? ' بقيمة ' + m2(n.v) + esc(n.t2 || '') : ''}</li>`).join('')}</ul>
+        <h2><span class="ci">3</span>أعمار البنود المعلّقة لكل مصرف<small>عدد البنود · القيمة</small></h2>
+        <table class="qages"><thead><tr><th>المصرف</th>${AGE.map(a => `<th>${a[0]}</th>`).join('')}<th>الإجمالي</th></tr></thead><tbody>
+        ${P.rows.map(r => { const its = itemsOf(r.b), bk = bucket(its); return `<tr><td class="bn">${esc(r.b.bank.short)}</td>${bk.map(q => q.n ? `<td><b>${q.n}</b> · ${m2(q.v)}</td>` : '<td class="dash">—</td>').join('')}<td><b>${its.length}</b> · ${m2(sum(its, i => i.amount))}</td></tr>`; }).join('')}</tbody></table>
+        ${sigHTML ? `<div class="endblock">${sigHTML}</div>` : ''}`;
+    }
+
+    if (lay === 'cards') {
+      body = sumBox(cells) + P.rows.map(r => `<div class="qband">
+        <div class="qbi"><img src="${esc(r.b.bank.logo)}" alt=""><b>${esc(r.b.bank.short)}</b><span class="ac">حساب <span class="n">${esc(r.b.bank.account)}</span></span>${chip(r.ov, 'الحالة: ' + PST[r.ov])}</div>
+        <div class="qss">${SEC.map(kk => { const x = r.S[kk], t = x.count || 1; return `<div class="qsx ${x.k}"><div class="t"><i>${SIGN(kk)}</i>${SEC_T[kk]}</div>${chip(x.k)}
+          ${x.count ? `<div class="a">${m2(x.total)}</div><div class="q">${nn(x.count)} · أقدمها ${dd(x.mx)}</div><div class="qbar">${x.b1 ? `<i class="b1" style="width:${x.b1 / t * 100}%"></i>` : ''}${x.b2 ? `<i class="b2" style="width:${x.b2 / t * 100}%"></i>` : ''}${x.b3 ? `<i class="b3" style="width:${x.b3 / t * 100}%"></i>` : ''}</div>` : '<div class="a none">لا توجد بنود معلّقة</div>'}</div>`; }).join('')}</div>
+        <div class="qlr"><div class="qring ${r.fk}"><div><b class="n">${r.since ?? '—'}</b><small>يوماً</small></div></div><div class="l">آخر تسوية</div><div class="d n">${dmy(r.b.period[1])}</div><div class="m${r.match ? '' : ' bad'}">${r.match ? '✓ مطابقة' : '✕ فرق'} · مذكرة ${r.b.memo_no}</div></div>
+      </div>`).join('') + legend + `<div class="qkey">شريط الأعمار:<span><i class="b1"></i>حتى ${P.FU} يوماً</span><span><i class="b2"></i>${P.FU + 1}–${P.OD} يوماً</span><span><i class="b3"></i>أكثر من ${P.OD} يوماً</span><span>· الدائرة = عدد الأيام منذ آخر تسوية</span></div>`;
+    }
+    return `<article class="doc pos ${lay}${lay === 'board' ? ' land' : ''}">${head}${body}</article>`;
   }
 
   /* ═════════ CSV ═════════ */

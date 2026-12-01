@@ -81,3 +81,112 @@
 .doc .tmp{color:var(--orange);font-weight:700}
 .doc table.items td.wrap{min-width:180px}
 .doc .sigs{grid-template-columns:repeat(3,1fr)}
+
+/* ═════════ تقرير «موقف المصارف» ═════════ */
+.doc.pos{--ok:#0B7A36;--ok-bg:#E5F4EA;--fr:#0C4CA2;--fr-bg:#E8F0FB;--wa:#9A6400;--wa-bg:#FFF2D2;--wa-bar:#E8A317;--la:#B42318;--la-bg:#FCE9E7}
+.doc.pos.land{width:297mm;min-height:210mm;padding:0 9mm 8mm;page:land}
+.doc.pos.land .topbar{margin:0 -9mm}
+.doc.pos .qhd{display:flex;align-items:center;gap:16px;padding:6px 0 6px;border-bottom:1px solid var(--line)}
+.doc.pos .qlg{width:112px;height:52px;overflow:hidden;position:relative;flex:none}
+.doc.pos .qlg img{position:absolute;width:136px;height:136px;left:-10px;top:-46px}
+.doc.pos .qhd .tt{flex:1}
+.doc.pos .qhd .kick{color:var(--orange);font-weight:700;font-size:11.5px}
+.doc.pos .qhd h1{margin:0;font-size:22px;line-height:1.25}
+.doc.pos .asof{display:inline-block;background:var(--blue);color:#fff;border-radius:99px;padding:1px 12px;font-size:10.5px;font-weight:700;margin-top:3px}
+.doc.pos .asof b{color:#FFD2BF}
+.doc.pos .qhd .meta{font-size:10px;line-height:1.7}
+.doc.pos .qst{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:1px 8px 1px 9px;font-weight:800;font-size:10px;line-height:1.6;white-space:nowrap}
+.doc.pos .qst svg{width:12px;height:12px;flex:none}
+.doc.pos .qst.ok{background:var(--ok-bg);color:var(--ok)}.doc.pos .qst.fr{background:var(--fr-bg);color:var(--fr)}.doc.pos .qst.wa{background:var(--wa-bg);color:var(--wa)}.doc.pos .qst.la{background:var(--la-bg);color:var(--la)}
+.doc.pos .qlegend{display:flex;gap:4px 9px;align-items:center;flex-wrap:wrap;font-size:9.5px;color:var(--muted);margin-top:7px;break-inside:avoid}
+.doc.pos .qlegend b{color:var(--ink)}.doc.pos .qlegend .qst{font-size:9.5px}
+.doc.pos .qsum{display:grid;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:7px 0;break-inside:avoid}
+.doc.pos .qsum>div{padding:4px 12px;border-left:1px solid var(--line)}.doc.pos .qsum>div:last-child{border-left:0}
+.doc.pos .qsum .l{font-size:10px;color:var(--muted)}.doc.pos .qsum .v{font-size:18px;font-weight:800;color:var(--blue-deep);line-height:1.3}.doc.pos .qsum .v small{font-size:12px;color:var(--muted)}.doc.pos .qsum .v .sm{font-size:16px}
+.doc.pos .qsum .s{font-size:9px;color:var(--muted)}
+.doc.pos .qsum .hero{background:var(--blue)}.doc.pos .qsum .hero .l,.doc.pos .qsum .hero .s{color:#CFE0F7}.doc.pos .qsum .hero .v{color:#fff}
+.doc.pos .qsum .warn .v{color:var(--la)}
+/* لوحة المكتب */
+.doc.pos .qcols{display:grid;gap:8px;break-inside:avoid}
+.doc.pos .qcol{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.doc.pos .qch{padding:6px 8px 4px;text-align:center;border-bottom:1px solid var(--line)}
+.doc.pos .qch img{height:34px;max-width:150px;object-fit:contain;display:block;margin:0 auto 3px}
+.doc.pos .qch b{display:block;color:var(--blue-deep);font-size:13.5px;line-height:1.3}
+.doc.pos .qch span{font-size:9.5px;color:var(--muted)}
+.doc.pos .qov{padding:3px 8px;text-align:center;font-weight:800;font-size:10.5px;color:#fff}
+.doc.pos .qov.ok{background:var(--ok)}.doc.pos .qov.fr{background:var(--fr)}.doc.pos .qov.wa{background:var(--wa-bar);color:#3a2600}.doc.pos .qov.la{background:var(--la)}
+.doc.pos .qld{padding:4px 8px 5px;text-align:center;background:var(--tint)}
+.doc.pos .qld .l{font-size:9.5px;color:var(--muted)}
+.doc.pos .qld .d{font-size:18px;font-weight:900;color:var(--blue-deep);line-height:1.2}
+.doc.pos .qld .m{font-size:9.5px;color:var(--muted)}.doc.pos .qld .m b{color:var(--ink)}
+.doc.pos .qld .ag{display:inline-block;margin-top:2px;border-radius:99px;padding:0 8px;font-size:9.5px;font-weight:800}
+.doc.pos .ag.ok{background:var(--ok-bg);color:var(--ok)}.doc.pos .ag.wa{background:var(--wa-bg);color:var(--wa)}.doc.pos .ag.la{background:var(--la-bg);color:var(--la)}
+.doc.pos .qmatch{font-size:9.5px;text-align:center;padding:3px;color:var(--ok);font-weight:700;border-bottom:1px solid var(--line)}
+.doc.pos .qmatch.bad{color:var(--la)}
+.doc.pos .qsecs{padding:4px;display:flex;flex-direction:column;gap:3px;flex:1}
+.doc.pos .qsec{border:1px solid var(--line);border-right:4px solid;border-radius:6px;padding:2px 7px 3px}
+.doc.pos .qsec.ok{border-right-color:var(--ok)}.doc.pos .qsec.fr{border-right-color:var(--fr)}.doc.pos .qsec.wa{border-right-color:var(--wa-bar)}.doc.pos .qsec.la{border-right-color:var(--la)}
+.doc.pos .qsec .t{font-size:9.5px;font-weight:800;color:var(--blue-deep)}
+.doc.pos .qsec i,.doc.pos .qsx i{font-style:normal;color:var(--orange);font-weight:900}
+.doc.pos .qsec .r{display:flex;justify-content:space-between;align-items:center;margin-top:1px}
+.doc.pos .qsec .a{font-size:11px;font-weight:800}
+.doc.pos .qsec .q{font-size:9px;color:var(--muted)}
+.doc.pos .qsec .o{font-size:8.5px;color:var(--muted);line-height:1.4}
+.doc.pos .a.none{color:var(--muted)!important;font-weight:500!important;font-size:10px!important}
+/* الرسمي */
+.doc.pos .qtbl{font-size:9.5px}
+.doc.pos .qtbl th{text-align:center;white-space:normal;font-size:9px;line-height:1.3;padding:5px 4px}
+.doc.pos .qtbl td{text-align:center;padding:5px 4px;white-space:normal;line-height:1.55}
+.doc.pos .qtbl td.bk{text-align:right;width:112px}
+.doc.pos .qtbl td.bk img{height:24px;max-width:92px;object-fit:contain;display:block;margin-bottom:2px}
+.doc.pos .qtbl td.bk b{display:block;color:var(--blue-deep);font-size:12px;line-height:1.3}
+.doc.pos .qtbl td.bk span{font-size:8.5px;color:var(--muted)}
+.doc.pos .qtbl .d{font-weight:800;color:var(--blue-deep);font-size:12px}
+.doc.pos .qtbl .m{font-size:8.5px;color:var(--muted)}.doc.pos .qtbl .mt{margin-top:3px}
+.doc.pos .qtbl .q{font-size:8.5px;color:var(--muted);margin-top:2px}
+.doc.pos .qtbl .a{font-weight:800;font-size:10.5px}
+.doc.pos .qtbl td.ov{width:64px}
+.doc.pos .qtbl .qst{font-size:9.5px;padding:1px 7px 1px 8px}
+.doc.pos .qnotes{margin:0;padding:0;list-style:none;font-size:11px}
+.doc.pos .qnotes li{position:relative;padding:1px 16px 1px 0;line-height:1.55}
+.doc.pos .qnotes li:before{content:'';position:absolute;right:2px;top:7px;width:7px;height:7px;border-radius:2px;background:var(--orange)}
+.doc.pos .qnotes b{color:var(--blue-deep)}
+.doc.pos .qages td{padding:3px 4px;font-size:9.5px;text-align:right}
+.doc.pos .qages th{text-align:center}
+.doc.pos .qages td.bn{font-weight:800;color:var(--blue-deep)}
+.doc.pos .qages td.dash{text-align:center}
+.doc.pos .qcrit{background:var(--tint);border-right:4px solid var(--blue);border-radius:6px;padding:1px 10px 5px;margin-top:6px}
+.doc.pos.formal h2{margin:10px 0 5px}.doc.pos.formal .sigs{margin-top:12px}.doc.pos.formal .sig em{margin-top:14px}.doc.pos.formal .qlegend{gap:3px 7px;font-size:9px}
+/* البطاقات */
+.doc.pos .qband{display:grid;grid-template-columns:138px 1fr 110px;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:5px;height:35mm;break-inside:avoid}
+.doc.pos .qbi{padding:8px 10px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.doc.pos .qbi img{height:34px;max-width:116px;object-fit:contain;object-position:right;margin-bottom:3px}
+.doc.pos .qbi b{color:var(--blue-deep);font-size:12.5px;line-height:1.3}
+.doc.pos .qbi .ac{font-size:8.5px;color:var(--muted)}
+.doc.pos .qbi .qst{margin-top:5px;align-self:flex-start}
+.doc.pos .qss{display:grid;grid-template-columns:repeat(4,1fr)}
+.doc.pos .qsx{padding:6px 8px;border-left:1px solid var(--line);border-top:4px solid;display:flex;flex-direction:column;gap:2px;min-width:0}
+.doc.pos .qsx:last-child{border-left:0}
+.doc.pos .qsx.ok{border-top-color:var(--ok)}.doc.pos .qsx.fr{border-top-color:var(--fr)}.doc.pos .qsx.wa{border-top-color:var(--wa-bar)}.doc.pos .qsx.la{border-top-color:var(--la)}
+.doc.pos .qsx .t{font-size:9px;font-weight:800;color:var(--blue-deep);line-height:1.35}
+.doc.pos .qsx .qst{align-self:flex-start}
+.doc.pos .qsx .a{font-size:13px;font-weight:800;margin-top:auto}
+.doc.pos .qsx .q{font-size:8.5px;color:var(--muted)}
+.doc.pos .qbar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:#EEF2F7;gap:1.5px;margin-top:2px}
+.doc.pos .qbar i{display:block;height:100%}
+.doc.pos .b1{background:var(--fr)}.doc.pos .b2{background:var(--wa-bar)}.doc.pos .b3{background:var(--la)}
+.doc.pos .qlr{background:var(--tint);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5px}
+.doc.pos .qring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:5px solid;background:#fff}
+.doc.pos .qring.ok{border-color:var(--ok)}.doc.pos .qring.wa{border-color:var(--wa-bar)}.doc.pos .qring.la{border-color:var(--la)}
+.doc.pos .qring b{font-size:19px;font-weight:900;color:var(--blue-deep);line-height:1;display:block}
+.doc.pos .qring small{display:block;font-size:8px;color:var(--muted);font-weight:700}
+.doc.pos .qlr .l{font-size:8.5px;color:var(--muted);margin-top:3px}
+.doc.pos .qlr .d{font-size:11.5px;font-weight:800;color:var(--blue-deep)}
+.doc.pos .qlr .m{font-size:8.5px;color:var(--ok);font-weight:700}.doc.pos .qlr .m.bad{color:var(--la)}
+.doc.pos .qkey{display:flex;gap:12px;align-items:center;font-size:9px;color:var(--muted);margin-top:3px}
+.doc.pos .qkey i{display:inline-block;width:10px;height:6px;border-radius:2px;margin-left:4px;vertical-align:middle}
+@page land{size:A4 landscape;margin:7mm 0 11mm;
+ @bottom-right{content:"راكان لاستيراد المواد الغذائية والتوزيع — موقف التسوية المصرفية";font-family:Tajawal;font-size:8px;color:#5B6678;margin-right:9mm}
+ @bottom-left{content:"صفحة " counter(page) " من " counter(pages);font-family:Tajawal;font-size:8px;color:#5B6678;margin-left:9mm}}
+@media print{.doc.pos{padding-bottom:0}.doc.pos.land{width:auto;min-height:0;padding:0 9mm}}
+.doc.pos .qm{color:var(--ok);font-weight:800}.doc.pos .qm.bad{color:var(--la)}
