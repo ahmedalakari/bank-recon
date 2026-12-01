@@ -37,6 +37,8 @@ button,input{font-family:inherit}
 .pw input{flex:1;border:0;outline:0;padding:11px 14px;font-size:15px;background:transparent}
 .pw button{border:0;background:transparent;color:var(--muted);padding:0 14px;cursor:pointer}
 .rem{display:flex;align-items:center;gap:8px;margin:12px 0 16px;font-size:13px;color:var(--muted)}
+.lk-hint{font-weight:500;color:var(--muted);font-size:11.5px}
+.lk-mode{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 18px;font-weight:800;font-size:15px;cursor:pointer;background:var(--blue);color:#fff;width:100%}
 .btn:disabled{opacity:.6;cursor:wait}
 .err{color:var(--neg);font-size:13px;text-align:center;min-height:22px;margin-top:10px}
@@ -320,11 +322,14 @@ h2.sec.plain{font-size:20px;color:var(--blue-deep);font-weight:900;margin-top:26
   <img src="assets/rakan.webp" alt="راكان">
   <h1>منظومة مذكرات التسوية المصرفية</h1>
   <p>الإدارة المالية · قسم الحسابات — للاستخدام الداخلي</p>
-  <label for="pw">كلمة المرور</label>
-  <div class="pw"><input id="pw" type="password" autocomplete="current-password" required autofocus><button type="button" id="eye" aria-label="إظهار">👁</button></div>
-  <label class="rem"><input type="checkbox" id="remember"> تذكّرني على هذا الجهاز</label>
+  <div id="userRow"><label for="un">اسم المستخدم <span class="lk-hint">(حسابك في منظومة التقارير المالية)</span></label>
+  <div class="pw"><input id="un" type="text" autocomplete="username" dir="ltr" spellcheck="false" autocapitalize="off"></div><div style="height:12px"></div></div>
+  <label for="pw" id="pwLbl">الرقم السري</label>
+  <div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="eye" aria-label="إظهار">👁</button></div>
+  <label class="rem"><input type="checkbox" id="remember"> <span id="remLbl">تذكّر اسم المستخدم على هذا الجهاز</span></label>
   <button class="btn" id="go" type="submit">دخول</button>
   <div class="err" id="err"></div>
+  <button type="button" class="lk-mode" id="lkMode">دخول بكلمة مرور المنظومة العامة</button>
   <div class="lock-foot">البيانات مشفّرة ولا تُفك إلا داخل متصفحك</div>
  </form>
 </section>
@@ -390,12 +395,39 @@ async function unlock(pass,remember){
  $('#lock').classList.add('hidden'); $('#appShell').classList.remove('hidden');
  renderSync(); route(); loadSettings();
 }
+/* ───── الدخول: بحساب منظومة التقارير المالية (اسم المستخدم ورقمه السري الحالي) أو بكلمة مرور المنظومة العامة ─────
+   خادم التقارير يتحقق من المستخدم وصلاحيته ثم يعطي مفتاح فك التشفير؛ يُحفظ في هذا اللسان فقط. */
+const FIN_API='https://script.google.com/macros/s/AKfycbxcxDp0XZvOk1MozD-A3jjh48WBuAWjd9Hm9HYt812vp4vntOSTHXg0mJjcU6rBiiG4Vg/exec';
+let LK_MODE='fin';
+function lkMode(m){ LK_MODE=m; const fin=m==='fin';
+ $('#userRow').style.display=fin?'':'none'; $('#un').required=fin;
+ $('#pwLbl').textContent=fin?'الرقم السري':'كلمة مرور المنظومة العامة';
+ $('#remLbl').textContent=fin?'تذكّر اسم المستخدم على هذا الجهاز':'تذكّرني على هذا الجهاز';
+ $('#lkMode').textContent=fin?'دخول بكلمة مرور المنظومة العامة':'دخول بحساب منظومة التقارير المالية';
+ $('#err').textContent=''; (fin&&!$('#un').value?$('#un'):$('#pw')).focus(); }
+$('#lkMode').onclick=()=>lkMode(LK_MODE==='fin'?'site':'fin');
+try{ const u=localStorage.getItem('rr_user'); if(u){ $('#un').value=u; $('#remember').checked=true; } }catch(e){}
+async function finLogin(username,pin){
+ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),30000);
+ try{ const r=await fetch(FIN_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({app:1,action:'recon_login',username,pin}),redirect:'follow',signal:ctl.signal});
+  const j=await r.json(); if(!j.ok) throw new Error(j.error||'تعذّر الدخول'); return j; }
+ catch(e){ if(e.name==='AbortError') throw new Error('انتهت مهلة الاتصال بمنظومة التقارير — حاول مرة أخرى'); if(e instanceof TypeError) throw new Error('تعذّر الاتصال بمنظومة التقارير — تحقق من الإنترنت'); throw e; }
+ finally{ clearTimeout(t); } }
 $('#lockForm').addEventListener('submit',async e=>{
- e.preventDefault(); const b=$('#go'); b.disabled=true; b.textContent='جارٍ فك التشفير…'; $('#err').textContent='';
- try{await unlock($('#pw').value,$('#remember').checked)}
+ e.preventDefault(); const b=$('#go'); b.disabled=true; b.textContent=LK_MODE==='fin'?'جارٍ التحقق…':'جارٍ فك التشفير…'; $('#err').textContent='';
+ try{
+  if(LK_MODE==='fin'){
+   const un=$('#un').value.trim(), r=await finLogin(un,$('#pw').value);
+   try{ if($('#remember').checked) localStorage.setItem('rr_user',un); else localStorage.removeItem('rr_user'); }catch(e){}
+   b.textContent='جارٍ فك التشفير…';
+   try{ await unlock(r.pw,false); }catch(err){ if(err&&err.name==='OperationError') throw new Error('كلمة مرور المنظومة المحفوظة في منظومة التقارير لا تطابق — يحدّثها المدير من الإعدادات'); throw err; }
+   toast('أهلاً '+(r.name||un));
+  } else await unlock($('#pw').value,$('#remember').checked);
+ }
  catch(err){$('#err').textContent=(err&&err.name==='OperationError')?'كلمة المرور غير صحيحة':(err.message||'حدث خطأ')}
  finally{b.disabled=false;b.textContent='دخول'}
 });
+setTimeout(()=>{ if(!$('#lock').classList.contains('hidden')) ($('#un').value?$('#pw'):$('#un')).focus(); },0);
 $('#eye').onclick=()=>{const i=$('#pw');i.type=i.type==='password'?'text':'password'};
 $('#logout').onclick=()=>{store.clear();location.hash='';location.reload()};
 $('#refresh').onclick=()=>checkUpdate(true);
