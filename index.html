@@ -791,6 +791,30 @@ function route(keep){
 }
 addEventListener('hashchange',()=>route());
 
+/* ───── دخول موحّد من منظومة التقارير المالية (راكان) ─────
+   زر «التسويات المصرفية» في منظومة التقارير يفتح هذه الصفحة بـ ?sso=1. تطلب الصفحة كلمة المرور من نافذة التقارير
+   (postMessage مقيّد بأصل منظومة التقارير فقط)، فتعطيها التقارير من خادمها لمن هو مسموح له، ثم تُفتح الصفحة دون كتابة كلمة المرور.
+   تُحفظ في sessionStorage فقط (تُنسى بإغلاق اللسان). الدخول اليدوي بكلمة المرور يبقى كما هو. */
+(function(){
+ const FIN_ORIGIN='https://olympy-nd.github.io';
+ const qs=new URLSearchParams(location.search);
+ if(qs.get('sso')!=='1'||!window.opener) return;
+ let done=false;
+ const clean=()=>{ qs.delete('sso'); const s=qs.toString(); history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash); };
+ addEventListener('message',async e=>{
+  if(e.origin!==FIN_ORIGIN||done) return;
+  const d=e.data||{};
+  if(d.type==='rakan-recon-sso'&&d.pw){
+   done=true; $('#go').disabled=true; $('#go').textContent='دخول عبر منظومة التقارير…'; $('#err').textContent='';
+   try{ await unlock(d.pw,false); clean(); toast('دخلت عبر منظومة التقارير المالية'+(d.user?' — '+d.user:'')); }
+   catch(err){ $('#err').textContent=err&&err.name==='OperationError'?'كلمة المرور المحفوظة في منظومة التقارير لا تطابق — حدّثها المدير من الإعدادات، أو أدخل كلمة المرور':(err.message||'تعذّر الدخول الموحّد'); }
+   finally{ $('#go').disabled=false; $('#go').textContent='دخول'; }
+  } else if(d.type==='rakan-recon-sso-err'){ done=true; $('#err').textContent=d.error||'تعذّر الدخول الموحّد — أدخل كلمة المرور'; clean(); }
+ });
+ const ask=()=>{ if(done) return; try{ window.opener.postMessage({type:'rakan-recon-sso-req'},FIN_ORIGIN); }catch(e){} };
+ ask(); setTimeout(ask,1200); setTimeout(ask,3500);
+})();
+
 /* ───── دخول تلقائي إن كانت كلمة المرور محفوظة ───── */
 (async()=>{const p=store.get(); if(!p) return; $('#go').disabled=true; $('#go').textContent='جارٍ فك التشفير…';
  try{await unlock(p,null)}catch(e){store.clear(); $('#err').textContent=e.name==='OperationError'?'تغيّرت كلمة المرور — أدخل الكلمة الجديدة':(e.message||'')}
